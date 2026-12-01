@@ -248,8 +248,7 @@ mk('tray','tray_empty',63,68,14);
 const GL=[[73,60],[49.7,24.9],[25.6,60.1]];
 GL.forEach(([x,y],i)=>{const o=document.createElement('img');o.src='img/tray_full.webp';o.className='fill';o.style.clipPath='ellipse(10.5% 17% at '+x+'% '+y+'%)';IT.tray.appendChild(o)});
 const stream=document.createElement('div');stream.id='stream';S.appendChild(stream);
-mk('stove','stove',68,53.5,16);
-mk('cooker','pot_c',70,50.3,19,{z:6});
+mk('cooker','pot_c',66,52,17,{z:6});
 mk('pepsi','p_pepsi',74,63.5,4.5,{hid:1});
 mk('plate1','plate',59,80,13,{hid:1,z:4});mk('plate2','plate',85,82,13,{hid:1,z:4});mk('plate3','plate',30,84,1,{hid:1,z:4});
 ['plate1','plate2','plate3'].forEach(k=>IT[k].style.pointerEvents='none');
@@ -304,9 +303,9 @@ function addIng(id){const d=IT[id];if(d._used)return;
   fly(IMG[id],[x,y],[kx,ky-3],w,()=>{st.tea_ing++;label('kettle',st.tea_ing+'/'+TN);if(st.tea_ing>=TN){label('kettle','');say('البراد جاهز… حطه على النار 🔥');IT.kettle.classList.add('pulse')}});return}
  if(st.cooker){d._used=0;show(id);return}
  IT.cooker.classList.add('open');setImg('cooker','pot_o');say(NM[id]+' ✅');
- fly(IMG[id],[x,y],[66.5,46],w,()=>{st.ing++;steamAt(66.5,46,1);label('cooker',st.ing+'/'+KN);
-  if(st.ing>=KN){setTimeout(()=>{IT.cooker.classList.remove('open');setImg('cooker','pot_c');say(st.stove?'سكّرنا القدر… والطبخ بدأ 🍛':'سكّرنا القدر… ولّع الطباخ 🔵');startCook()},500)}})}
-function startCook(){if(st.cooker||st.ing<KN||!st.stove)return;tapCooker(true)}
+ fly(IMG[id],[x,y],[62.5,48.5],w,()=>{st.ing++;steamAt(62.5,48.5,1);label('cooker',st.ing+'/'+KN);
+  if(st.ing>=KN){setTimeout(()=>{IT.cooker.classList.remove('open');setImg('cooker','pot_c');say('سكّرنا القدر… وعلى الجمر 🔥');mv('cooker',25,55.6,19);startCook()},500)}})}
+function startCook(){if(st.cooker||st.ing<KN)return;setTimeout(()=>tapCooker(true),800)}
 function fireOn(){track('fire');st.fire=1;S.classList.add('lit');$('#grill').classList.add('on');crackle(true)}
 
 /* ---------- TAP LOGIC ---------- */
@@ -329,9 +328,6 @@ function tap(id){ac();
  case 'kettle': tapKettle();break;
  case 'tray':
   if(st.kettle===2){st.kettle=3;IT.kettle.classList.remove('ready');pourTea()}else if(st.kettle>=3){say('صحتين وعافية 🫖')}else{say('الاستكانات فاضية… سوّ الشاهي 🫖')}break;
- case 'stove':
-  if(st.stove){say(st.ing<KN?'الطباخ شغّال… بس القدر فاضي! افتح كيس الكبسة 🛍️':'الطباخ شغّال');break}if(!st.kopen){shake('stove');say('افتح كيس الكبسة أول 🛍️');break}
-  st.stove=1;$('#flame').classList.add('on');if(st.ing<KN){say('ولّع الطباخ 🔵 بس القدر فاضي… افتح كيس الكبسة')}else startCook();break;
  case 'kbag': tapKbag();break;
  case 'i_rice': case 'i_chicken': case 'i_spices': case 'i_onion': case 'i_tomato': case 'i_tea': case 'i_mint': case 'i_sugar': addIng(id);break;
  case 'board': if(st.onBoard)chop();else say('حط البصل أو الطماطم على اللوح 🔪');break;
@@ -426,14 +422,13 @@ function pourTea(){clip('tea');const K=IT.kettle,T=IT.tray,st0=K.style.transitio
   setTimeout(()=>{K.style.transform='translate(-50%,-50%) rotate(-38deg)';setTimeout(()=>{sm.style.left=(gx+.6)+'%';sm.style.top=(gy-3.4)+'%';sm.style.height='3.2%';fills[k].classList.add('on');steamAt(gx,gy-1,1);
    setTimeout(()=>{sm.style.height='0';K.style.transform='translate(-50%,-50%) rotate(-8deg)';k++;setTimeout(next,250)},950)},380)},600)}
  next()}
-// pressure cooker kabsa
+// kabsa pot on the fire
 let ckI;
 function tapCooker(auto){
  if(st.kabsa)return;
  if(st.cooker===0&&st.ing<KN){shake('cooker');say(st.kopen?'حط المقادير من السفرة في القدر 🍛':'القدر فاضي… افتح كيس الكبسة 🛍️');return}
- if(st.cooker===0&&!st.stove){shake('cooker');say('ولّع الطباخ 🔵');return}
  if(st.cooker===0&&!auto){startCook();return}
- if(st.cooker===0){label('cooker','');st.cooker=1;st.wh=0;clip('cooker');say('القدر على النار… خلها تستوي 🍛');let t=0;clearInterval(ckI);ckI=setInterval(()=>{t++;bar('cooker',t/16,-9);if(t%3===0)steamAt(66.5,44,2);if(t%4===0)shake('cooker');if(t>=16){clearInterval(ckI);bar('cooker',null);st.cooker=2;steamAt(66.5,45,5);setTimeout(()=>{show('cooker',false);$('#flame').classList.remove('on');st.kabsa=1;show('board',false);['plate1','plate2'].forEach(p=>show(p));show('kabsa');award('kabsa');say('خلصت طبخ الكبسة 🍛 اقلطوا!');bagDone('kbag')},900)}},600);return}
+ if(st.cooker===0){label('cooker','');st.cooker=1;st.wh=0;clip('cooker');say('القدر على النار… خلها تستوي 🍛');let t=0;clearInterval(ckI);ckI=setInterval(()=>{t++;bar('cooker',t/16,-9);if(t%3===0)steamAt(22.5,51,2);if(t%4===0)shake('cooker');if(t>=16){clearInterval(ckI);bar('cooker',null);st.cooker=2;steamAt(22.5,51,5);setTimeout(()=>{show('cooker',false);st.kabsa=1;show('board',false);['plate1','plate2'].forEach(p=>show(p));show('kabsa');award('kabsa');say('خلصت طبخ الكبسة 🍛 اقلطوا!');bagDone('kbag')},900)}},600);return}
  if(st.cooker===1){shake('cooker');say(['لا تفتحه… خله يستوي 😤','للحين ما استوت… صبر','الرز للحين نيّ 😂'][Math.floor(Math.random()*3)]);return}
 }
 // sandwich
