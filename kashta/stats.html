@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشتة نينجا · الأرقام</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1518;color:#fff;font-family:Vazirmatn,system-ui,sans-serif;padding:20px}
+h1{font-weight:900;margin:0 0 4px}h1 span{color:#1ECAD3}
+.sub{opacity:.7;margin:0 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.k{background:#1b262b;border-radius:14px;padding:14px}.k b{display:block;font-size:30px;color:#1ECAD3}.k small{opacity:.75}
+h2{font-size:17px;margin:18px 0 8px}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar{height:14px;background:#24323a;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#1ECAD3}
+.n{text-align:left;font-weight:800;direction:ltr}
+button{background:#1ECAD3;border:0;border-radius:10px;padding:10px 16px;font:800 14px Vazirmatn;cursor:pointer}
+</style></head><body>
+<h1>كشتة <span>نينجا</span> · الأرقام</h1>
+<p class="sub">كل رقم = أجهزة مختلفة (مرة وحدة لكل جهاز)، ما عدا «الزيارات» و«المشاركات». أجهزة الفريق اللي فتحت اللعبة بـ ?test ما تنحسب.</p>
+<div class="grid" id="kpi"></div>
+<h2>رحلة اللاعب</h2><div id="funnel"></div>
+<h2>الأكواد (كم جهاز لقى كل كود)</h2><div id="codes"></div>
+<h2>كم جهاز نسخ كل كود</h2><div id="copies"></div>
+<p><button onclick="load()">تحديث</button> <span id="t" class="sub"></span></p>
+<script>
+const NS='ninja-kashta',B='https://abacus.jasoncameron.dev/get/'+NS+'/';
+const CODES=[['fire','ولّع النار'],['grill','الشواء'],['wrap','السندويشة'],['corn','الذرة'],['tea','الشاهي'],['kabsa','الكبسة'],['marsh','المارشميلو'],['fur','تحت المركى'],['star','الشهاب'],['big','الكود الكبير']];
+const FUN=[['visitors','دخلوا الرابط'],['players','ضغطوا يلا نكشت'],['bag_main','فتحوا كيس نينجا'],['fire','ولّعوا النار'],['bag_kabsa','فتحوا كيس الكبسة'],['bag_tea','فتحوا كيس الشاهي'],['first_code','لقوا أول كود'],['five_codes','لقوا ٥ أكواد'],['all_codes','لقوا الـ١٠ كلها']];
+async function g(k){try{const r=await fetch(B+k);const j=await r.json();return j.value||0}catch(e){return 0}}
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'-';
+async function load(){
+ const keys=['views','visitors','players','share','shas',...FUN.map(f=>f[0]),...CODES.map(c=>'code_'+c[0]),...CODES.map(c=>'copy_'+c[0])];
+ const v={};await Promise.all([...new Set(keys)].map(async k=>v[k]=await g(k)));
+ kpi.innerHTML=[['visitors','زوار (أجهزة)'],['views','زيارات'],['players','لاعبين'],['first_code','لقوا كود واحد على الأقل'],['all_codes','خلّصوا اللعبة'],['share','مشاركات واتساب']].map(([k,l])=>'<div class="k"><b>'+v[k].toLocaleString('en')+'</b><small>'+l+'</small></div>').join('');
+ const top=Math.max(1,v.visitors);
+ funnel.innerHTML=FUN.map(([k,l])=>'<div class="row"><span>'+l+'</span><div class="bar"><i style="width:'+Math.min(100,v[k]/top*100)+'%"></i></div><span class="n">'+v[k]+' · '+pct(v[k],v.visitors)+'</span></div>').join('');
+ const pc=Math.max(1,v.players);
+ codes.innerHTML=CODES.map(([k,l])=>'<div class="row"><span>'+l+'</span><div class="bar"><i style="width:'+Math.min(100,v['code_'+k]/pc*100)+'%"></i></div><span class="n">'+v['code_'+k]+'</span></div>').join('');
+ copies.innerHTML=CODES.map(([k,l])=>'<div class="row"><span>'+l+'</span><div class="bar"><i style="width:'+Math.min(100,v['copy_'+k]/pc*100)+'%"></i></div><span class="n">'+v['copy_'+k]+'</span></div>').join('');
+ t.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-SA');
+}
+load();setInterval(load,60000);
+</script></body></html>
