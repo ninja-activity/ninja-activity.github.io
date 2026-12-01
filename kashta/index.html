@@ -458,7 +458,9 @@ function tapShovel(){
  for(let i=0;i<26;i++){const s=document.createElement('div');s.className='sand';s.style.left=(52+(Math.random()*16-8))+'%';s.style.top=(52+Math.random()*4)+'%';S.appendChild(s);s.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*6-3)+'cqw,'+(6+Math.random()*6)+'cqw)',opacity:.2}],{duration:700+Math.random()*400,fill:'forwards'});setTimeout(()=>s.remove(),1200)}
  setTimeout(()=>{S.classList.add('out');crackle(false);$('#grill').classList.remove('on');steamAt(23,57,6);mv('shovel',8,68,8);IT.shovel.style.transform='translate(-50%,-50%)';lastBig=true;if(!award('big'))showFinal()},1200);
 }
-function showFinal(){const o=$('#start');o.querySelector('.big').innerHTML='صحّة وعافية 🌙';o.querySelector('.sub').textContent='لقيت '+count()+' من ١٠ أكواد';
+const HINT={fire:'ولّع النار',grill:'شيش مستوي بدون ما يحترق',wrap:'لفّة الكشتة',corn:'الذرة على الجمر',tea:'صبّ الشاهي',kabsa:'الكبسة',marsh:'مارشميلو ذهبي… لا تحرقه',fur:'المراكي… شيّك تحتها 👀',star:'ارفع راسك للسما 🌠',big:'طفّ النار بعد ما تشبع'};
+function showFinal(){const o=$('#start');o.querySelector('.big').innerHTML='صحّة وعافية 🌙';const n=count(),miss=Object.keys(HINT).filter(k=>!found[k]);o.querySelector('.sub').textContent=n>=10?'لقيت الأكواد العشرة كلها 👏':'لقيت '+n+' من ١٠ أكواد… باقي '+(10-n)+' مخبّاة 👀 تلميح: '+HINT[miss[Math.floor(Math.random()*miss.length)]];
+ let rp=o.querySelector('#replay');if(!rp&&n<10){rp=document.createElement('button');rp.id='replay';rp.className='btn';rp.style.marginTop='3cqw';rp.textContent='العب مرة ثانية 🔥';o.appendChild(rp);rp.onclick=()=>{track('replay',1);location.reload()}}
  const b=$('#go');b.textContent='شوف أكوادك 🎟️';b.onclick=()=>{$('#cnt').click()};
  let sh=o.querySelector('#share');if(!sh){sh=document.createElement('button');sh.id='share';sh.className='btn ghost';sh.textContent='شارك أحبابك على الواتساب';o.appendChild(sh);sh.onclick=()=>{track('share',1);const u=location.href.split('?')[0].split('#')[0];open('https://wa.me/?text='+encodeURIComponent('اقلطوا على الكشتة 🔥\nخبّينا أكواد بين الأغراض… ومن سبق لبق\n'+u),'_blank')}}
  o.classList.remove('hide')}
