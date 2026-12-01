@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>كشتة نينجا 🔥</title>
@@ -117,7 +117,7 @@ html,body{font-family:Vazirmatn,system-ui,sans-serif;color:#fff;overflow:hidden;
 
   <div class="ov" id="start">
     <h1 class="big">كشتة <span>نينجا</span> 🔥</h1>
-    <p class="sub">خبّينا لكم ١٠ أكواد في الكشتة… دوّروها</p>
+    <p class="sub">خبّينا لكم 10 أكواد في الكشتة… دوّروها</p>
     <button class="btn" id="go">يلا نكشت 🔥</button>
   </div>
   <div class="ov hide" id="codeov"><div class="card">
@@ -147,10 +147,10 @@ track('visitors');track('views',1);
 const META={
  fire:['🔥','ولّعت النار!','نار الكشتة اشتغلت… والكود حقك'],
  grill:['🍢','شواء على أصوله','لا نيّة ولا محروقة… معلّم'],
- wrap:['🥙','سندويشة الكشتة','خبز وشيش وثومية… ما فيه أحلى'],
+ wrap:['🥙','لفّة الكشتة','خبز وشيش وثومية… ما فيه أحلى'],
  corn:['🌽','ذرة على الجمر','مشوية ومحمّصة صح'],
- tea:['🫖','شاهي الحطب','شاهي الحطب له طعم ثاني'],
- kabsa:['🍛','كبسة القدر','صفّر القدر ثلاث مرات… والكبسة استوت'],
+ tea:['🫖','شاهي الحطب','بالنعناع… وله طعم ثاني'],
+ kabsa:['🍛','كبسة على الجمر','استوت على الحطب… ريحتها وصلت الشباب'],
  marsh:['🍡','مارشميلو ذهبي','لا احترق ولا نيّ… مضبوط'],
  fur:['🛋️','صِدته! 👀','تحت المركى كان فيه كود'],
  star:['🌠','لحقت الشهاب!','سريع… تمنّ أمنية'],
@@ -256,7 +256,7 @@ mk('plate1','plate',52,74,11,{hid:1,z:4});mk('plate2','plate',80,74,11,{hid:1,z:
 mk('i_rice','p_rice',62,70,12,{hid:1});mk('i_chicken','p_chicken',71.5,71,9,{hid:1});mk('i_spices','p_spices',78.5,69.5,4.5,{hid:1});
 mk('i_onion','p_onion',65,77,8,{hid:1});mk('i_tomato','p_tomato',73.5,77.5,8,{hid:1});
 mk('board','board',85,74.5,14,{hid:1,z:4});
-mk('i_tea','p_tea',63,70,7,{hid:1});mk('i_mint','p_mint',71,71,8,{hid:1});mk('i_sugar','p_sugar',78,69.5,5.5,{hid:1});
+mk('i_tea','p_tea',53,62.5,7,{hid:1});mk('i_mint','p_mint',62,63.5,8,{hid:1});mk('i_sugar','p_sugar',70,62.5,5.5,{hid:1});
 mk('kbag','kbag',62,83,11.5);mk('tbag','tbag',86,83,11.5);
 mk('shovel','shovel',8,68,8,{hid:1});
 mk('fur','fur',93,57,16,{z:3});IT.fur.style.filter='none';IT.fur.style.opacity='0';
@@ -274,12 +274,12 @@ const st={ing:0,tea_ing:0,open:0,coal:0,fire:0,wood:0,out:0,
  wrapParts:{},wrapped:0,ate:0,drank:0, fireTaps:[] ,furOpen:0, active:null, done:{}};
 const tips=['ولّع النار… الولاعة جنب الحطب 🔥','افتح أي كيس… وخلّص طبخته قبل اللي بعده','دوّر زين… خبّينا الأكواد بين الأغراض 👀','ارفع راسك للسما 🌌'];
 let tipI=0;function tip(t){$('#tip').textContent=t}
-function nextTip(){if(!st.fire)return tip(tips[0]);if(allDone())return tip(st.out?'صحتين وعافية 🌙':'شبعتوا؟ طفّوا النار بالمجرفة 🪣');if(st.active)return tip(ACT[st.active]);if(!Object.keys(st.done).length)return tip(tips[1]);tip('افتح الكيس اللي بعده 🛍️')}
+function nextTip(){if(!st.fire)return tip(tips[0]);if(allDone())return tip(st.out?'صحتين وعافية 🌙':'شبعتوا؟ طفّوا النار بالمجرفة');if(st.active)return tip(ACT[st.active]);if(!st.done.camp)return tip('افتح شنطة العزبة وافرش السفرة 🧺');if(Object.keys(st.done).length===1)return tip(tips[1]);tip('افتح الكيس اللي بعده 🛍️')}
 const ACT={camp:'افرش السفرة 🧺',bag:'اشوِ الشيش وسوّ لفّة الكشتة 🥙',kbag:'حط مقادير الكبسة في القدر 🍛',tbag:'سوّ الشاهي على النار 🫖'};
 function allDone(){return BAGS.every(b=>st.done[b])}
-function gate(k){if(!st.fire){shake(k);say('ولّع النار أول 🔥 الولاعة جنب الحطب');return false}if(st.done[k]){shake(k);say('خلّصنا هالكيس ✅ شوف اللي بعده');return false}if(st.active&&st.active!==k){shake(k);vib(40);say('خلّص '+BAGN[st.active]+' أول 😤 كل شي بوقته');return false}return true}
+function gate(k){if(!st.fire){shake(k);say('ولّع النار أول 🔥 الولاعة جنب الحطب');return false}if(st.done[k]){shake(k);say('خلّصنا هالكيس ✅ شوف اللي بعده');return false}if(k!=='camp'&&!st.done.camp){shake(k);if(!st.active){IT.camp.classList.add('pulse')}say(st.active==='camp'?'لحظة… نفرش السفرة 🧺':'افرش السفرة أول 🧺 افتح شنطة العزبة');return false}if(st.active&&st.active!==k){shake(k);vib(40);say('خلّص '+BAGN[st.active]+' أول 😤 كل شي بوقته');return false}return true}
 function bagStart(k){st.active=k;BAGS.forEach(b=>{IT[b].classList.remove('pulse');if(b!==k&&!st.done[b])IT[b].classList.add('lock')});nextTip()}
-function bagDone(k){if(st.done[k])return;st.done[k]=1;st.active=null;IT[k].classList.add('done');label(k,BAGN[k]+' ✅');IT[k]._l.style.top='calc('+IT[k].style.top+' + '+LOFF[k]+'cqw)';const rest=BAGS.filter(b=>!st.done[b]);if(rest.length===2)setTimeout(()=>clip('mid'),2600);rest.forEach(b=>{IT[b].classList.remove('lock');IT[b].classList.add('pulse')});setTimeout(()=>{if(rest.length)say('كفو! خلصت '+BAGN[k]+' ✅ افتح اللي بعده 🛍️',2600);else{say('خلصت الطبخات كلها 👏 كُل واشرب… وبعدين طفّ النار',3000);show('shovel');IT.shovel.classList.add('pulse')}nextTip()},1800)}
+function bagDone(k){if(st.done[k])return;st.done[k]=1;st.active=null;IT[k].classList.add('done');label(k,BAGN[k]+' ✅');IT[k]._l.style.top='calc('+IT[k].style.top+' + '+LOFF[k]+'cqw)';const rest=BAGS.filter(b=>!st.done[b]);if(rest.length===2)setTimeout(()=>clip('mid'),2600);rest.forEach(b=>{IT[b].classList.remove('lock');IT[b].classList.add('pulse')});setTimeout(()=>{if(rest.length)say(k==='camp'?'السفرة جاهزة 🍽️ افتح أي كيس… وخلّص طبخته قبل اللي بعده':'كفو! خلصت '+BAGN[k]+' ✅ افتح اللي بعده 🛍️',2800);else{say('خلصت الطبخات كلها 👏 كُل واشرب… وبعدين طفّ النار',3000);show('shovel');IT.shovel.classList.add('pulse')}nextTip()},1800)}
 setInterval(nextTip,6000);
 let passT=0,passDone=false;setInterval(()=>{if(passDone||!st.fire||st.out||document.hidden)return;passT+=5;if(passT>=50&&!busy()){passDone=true;clip('pass',.8)}},5000);
 
@@ -322,11 +322,11 @@ function tap(id){ac();
  case 'camp':
   if(st.camp){shake('camp');say('السفرة مفروشة والصحون جاهزة ✅');break}
   if(!gate('camp'))break;st.camp=1;bagStart('camp');track('bag_camp');IT.sufra.style.transform='translate(-50%,-50%) scale(.2)';show('sufra');requestAnimationFrame(()=>requestAnimationFrame(()=>{IT.sufra.style.transition='transform .8s cubic-bezier(.3,1.3,.5,1),opacity .5s';IT.sufra.style.transform='translate(-50%,-50%)'}));
-  setTimeout(()=>{spread(['plate1','plate2','plate3'],[14,80])},700);say('فرشنا السفرة وطلّعنا الصحون 🍽️');setTimeout(()=>bagDone('camp'),1600);break;
+  setTimeout(()=>{spread(['plate1','plate2','plate3'],[14,80])},700);say('فرشنا السفرة وطلّعنا الصحون 🍽️');setTimeout(()=>bagDone('camp'),1300);break;
  case 'lighter':
   if(st.out){say('النار طافية… الكشتة خلصت 🌙');break}
   if(st.fire){say(['النار شابّة… وش تبي تولّع بعد؟ 😂','لا تولّع الشاص الله يهديك 😂'][Math.floor(Math.random()*2)]);break}
-  IT.lighter.classList.remove('pulse');sfx('ignite');mv('lighter',28,58,11);setTimeout(()=>{fireOn();clip('fire');mv('lighter',45,63.5,10);award('fire');BAGS.forEach(b=>IT[b].classList.add('pulse'));setTimeout(()=>{say('النار شبّت 🔥 افتح أي كيس… وخلّص طبخته أول',3000);nextTip()},2200)},900);break;
+  IT.lighter.classList.remove('pulse');sfx('ignite');mv('lighter',28,58,11);setTimeout(()=>{fireOn();clip('fire');mv('lighter',45,63.5,10);award('fire');IT.camp.classList.add('pulse');setTimeout(()=>{say('النار شبّت 🔥 افرش السفرة من شنطة العزبة 🧺',3000);nextTip()},2200)},900);break;
  case 'skew': tapSkew();break;
  case 'corn': tapCorn();break;
  case 'marsh': tapMarsh();break;
@@ -370,7 +370,7 @@ function tapSkew(){
   if(st.skew===1){st.skew=2;st.skT=0;IT.skew.style.transform='translate(-50%,-50%) scaleY(-1)';IT.skew.classList.remove('ready');sfx('sizzle');say('قلبتها… الحين الجهة الثانية');setImg('skew','skew_cooked');IT.skew.style.filter='brightness(.75) saturate(.8)';return}
   // take off
   st.skew=3;clearInterval(skI);bar('skew',null);IT.skew.classList.remove('ready');IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';mv('skew',39,70,15);IT.skew.style.zIndex=5;
-  if(!st.burnt)award('grill');say('شيش مستوي على الجمر… سوّ منه سندويشة 🥙');return}
+  if(!st.burnt)award('grill');say('شيش مستوي على الجمر… سوّ منه لفّة 🥙');return}
  if(st.skew===3){addWrap('skew')}
 }
 function skTick(){st.skT+=.25;const t=st.skT;bar('skew',t/9,-6);
@@ -439,7 +439,7 @@ function tapCooker(auto){
 }
 // sandwich
 function addWrap(id){
- if(st.wrapped){sfx('honk');say('سويت السندويشة خلاص 😋');return}
+ if(st.wrapped){sfx('honk');say('سويت اللفّة خلاص 😋');return}
  if(id==='skew'&&st.skew!==3){return}
  if(st.wrapParts[id]){sfx('boing');say('حطيته… كمّل الباقي');return}
  st.wrapParts[id]=1;sfx('pop');IT[id].style.filter='drop-shadow(0 0 2cqw #1ECAD3)';
@@ -459,7 +459,7 @@ function tapShovel(){
  setTimeout(()=>{S.classList.add('out');crackle(false);$('#grill').classList.remove('on');steamAt(23,57,6);mv('shovel',8,68,8);IT.shovel.style.transform='translate(-50%,-50%)';lastBig=true;if(!award('big'))showFinal()},1200);
 }
 const HINT={fire:'ولّع النار',grill:'شيش مستوي بدون ما يحترق',wrap:'لفّة الكشتة',corn:'الذرة على الجمر',tea:'صبّ الشاهي',kabsa:'الكبسة',marsh:'مارشميلو ذهبي… لا تحرقه',fur:'المراكي… شيّك تحتها 👀',star:'ارفع راسك للسما 🌠',big:'طفّ النار بعد ما تشبع'};
-function showFinal(){const o=$('#start');o.querySelector('.big').innerHTML='صحّة وعافية 🌙';const n=count(),miss=Object.keys(HINT).filter(k=>!found[k]);o.querySelector('.sub').textContent=n>=10?'لقيت الأكواد العشرة كلها 👏':'لقيت '+n+' من ١٠ أكواد… باقي '+(10-n)+' مخبّاة 👀 تلميح: '+HINT[miss[Math.floor(Math.random()*miss.length)]];
+function showFinal(){const o=$('#start');o.querySelector('.big').innerHTML='صحّة وعافية 🌙';const n=count(),miss=Object.keys(HINT).filter(k=>!found[k]);o.querySelector('.sub').textContent=n>=10?'لقيت الأكواد العشرة كلها 👏':'لقيت '+n+' من 10 أكواد… باقي '+(10-n)+' مخبّاة 👀 تلميح: '+HINT[miss[Math.floor(Math.random()*miss.length)]];
  let rp=o.querySelector('#replay');if(!rp&&n<10){rp=document.createElement('button');rp.id='replay';rp.className='btn';rp.style.marginTop='3cqw';rp.textContent='العب مرة ثانية 🔥';o.appendChild(rp);rp.onclick=()=>{track('replay',1);location.reload()}}
  const b=$('#go');b.textContent='شوف أكوادك 🎟️';b.onclick=()=>{$('#cnt').click()};
  let sh=o.querySelector('#share');if(!sh){sh=document.createElement('button');sh.id='share';sh.className='btn ghost';sh.textContent='شارك أحبابك على الواتساب';o.appendChild(sh);sh.onclick=()=>{track('share',1);const u=location.href.split('?')[0].split('#')[0];open('https://wa.me/?text='+encodeURIComponent('اقلطوا على الكشتة 🔥\nخبّينا أكواد بين الأغراض… ومن سبق لبق\n'+u),'_blank')}}
@@ -467,8 +467,8 @@ function showFinal(){const o=$('#start');o.querySelector('.big').innerHTML='صح
 
 // fire taps (wind joke) + pit tap
 const pit=document.createElement('div');pit.className='hot';pit.style.cssText='left:23%;top:60%;width:40cqw;height:12cqw';S.appendChild(pit);
-pit.addEventListener('pointerdown',()=>{ac();if(!st.fire){say('الحطب جاهز… ولّعه بالولاعة 🔥');return}if(st.out){say('طفّيناها… الكشتة خلصت 🌙');return}const n=Date.now();st.fireTaps=st.fireTaps.filter(t=>n-t<2000);st.fireTaps.push(n);if(st.fireTaps.length>=4){st.fireTaps=[];sfx('whoosh');vib(60);say('بشويش… بتطير الخيمة 🌬️😂')}else{sfx('crunch')}});
-$('#moon').addEventListener('pointerdown',()=>{ac();sfx('sparkle');say('القمر حلو… بس الأكل أحلى 🌙')});
+pit.addEventListener('pointerdown',()=>{ac();if(!st.fire){say('الحطب جاهز… ولّعه بالولاعة 🔥');return}if(st.out){say('طفّيناها… الكشتة خلصت 🌙');return}const n=Date.now();st.fireTaps=st.fireTaps.filter(t=>n-t<2000);st.fireTaps.push(n);if(st.fireTaps.length>=4){st.fireTaps=[];sfx('whoosh');vib(60);say('بشويش… بتطيّر الشرار على السفرة 😂')}else{sfx('crunch')}});
+$('#moon').addEventListener('pointerdown',()=>{ac();sfx('sparkle');say('النجوم حلوة… بس الأكل أحلى ✨')});
 // shooting star
 let starOn=false;
 function launchStar(){if(st.out||found.star&&Math.random()<.6){return}const s=$('#star');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');starOn=true;if(!found.star)clip('star');setTimeout(()=>{if(starOn&&!found.star){say('راح عليك! انتظر الجاي 🌠')}starOn=false;s.classList.remove('go')},2400)}
