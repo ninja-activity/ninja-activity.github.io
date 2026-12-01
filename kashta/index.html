@@ -195,7 +195,7 @@ const SFX={
 };
 const busy=()=>!!cur;
 function sfx(n){return;if(muted||busy())return;try{SFX[n]&&SFX[n]()}catch(e){}}
-const CLIPS=['teafire','start','fire','tea','star','shas','cooker','marsh','corn','lost'],BUF={};let cur=null;
+const CLIPS=['teafire','start','fire','tea','star','shas','cooker','marsh','corn','lost','eat','mid','pass'],BUF={};let cur=null;
 function loadClips(){const c=ac();CLIPS.forEach(n=>{if(BUF[n])return;BUF[n]='l';fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{BUF[n]=b;if(pend===n){pend=null;clip(n)}}).catch(()=>{BUF[n]=null})})}
 let pend=null;
 function clip(n,vol=1){const c=ac(),b=BUF[n];if(!b||b==='l'){pend=n;return}try{if(cur){const o=cur;o.g.gain.setTargetAtTime(0,c.currentTime,.08);setTimeout(()=>{try{o.s.stop()}catch(e){}},400)}const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol;s.connect(g).connect(master);s.start();cur={s,g};duck(true);s.onended=()=>{if(cur&&cur.s===s){cur=null;duck(false)}}}catch(e){}}
@@ -235,34 +235,35 @@ function label(id,txt){let l=IT[id]._l;if(!l){l=document.createElement('div');l.
 function bar(id,p,dy=-8){let b=IT[id]._b;if(!b){b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';$('#items').appendChild(b);IT[id]._b=b}b.style.display=p==null?'none':'block';if(p==null)return;b.style.left=IT[id].style.left;b.style.top='calc('+IT[id].style.top+' + '+dy+'cqw)';b.firstChild.style.width=Math.min(100,p*100)+'%'}
 
 // positions (percent of stage)
-mk('bag','campbag',16,81.5,29);
-mk('lighter','lighter',46,66.5,10);
-mk('skew','skew_raw',40,72,16,{hid:1});
-mk('corn','corn_raw',28,75.5,10,{hid:1});
-mk('marsh','marsh_raw',52,75,12,{hid:1});
-mk('bread','bread',39,79.5,10,{hid:1});
-mk('toum','toum',47.5,80,7,{hid:1});
-mk('potato','potato',56,70,6,{hid:1});
+mk('sufra','sufra',58,74,62,{hid:1,z:3});IT.sufra.style.pointerEvents='none';
+mk('camp','campbag',14,80,24);mk('bag','ninjabag',38,83,11.5);
+mk('lighter','lighter',45,63.5,10);
+mk('skew','skew_raw',39,70,15,{hid:1});
+mk('corn','corn_raw',31,74.5,9,{hid:1});
+mk('marsh','marsh_raw',51,68.5,11,{hid:1});
+mk('bread','bread',38,77.5,9,{hid:1});
+mk('toum','toum',46,78,6,{hid:1});
+mk('potato','potato',56,66.5,5,{hid:1});
 mk('kettle','kettle',58,57.5,11);
-mk('tray','tray_empty',63,68,14);
+mk('tray','tray_empty',83,63,13);
 const GL=[[73,60],[49.7,24.9],[25.6,60.1]];
 GL.forEach(([x,y],i)=>{const o=document.createElement('img');o.src='img/tray_full.webp';o.className='fill';o.style.clipPath='ellipse(10.5% 17% at '+x+'% '+y+'%)';IT.tray.appendChild(o)});
 const stream=document.createElement('div');stream.id='stream';S.appendChild(stream);
 mk('cooker','pot_c',66,52,17,{z:6});
-mk('pepsi','p_pepsi',74,63.5,4.5,{hid:1});
-mk('plate1','plate',59,80,13,{hid:1,z:4});mk('plate2','plate',85,82,13,{hid:1,z:4});mk('plate3','plate',30,84,1,{hid:1,z:4});
+mk('pepsi','p_pepsi',93,67,4.5,{hid:1});
+mk('plate1','plate',52,74,11,{hid:1,z:4});mk('plate2','plate',80,74,11,{hid:1,z:4});mk('plate3','plate',66,80.5,11,{hid:1,z:4});
 ['plate1','plate2','plate3'].forEach(k=>IT[k].style.pointerEvents='none');
-mk('i_rice','p_rice',63,76.5,12.5,{hid:1});mk('i_chicken','p_chicken',73,77.5,9.5,{hid:1});mk('i_spices','p_spices',80.5,76,4.5,{hid:1});
-mk('i_onion','p_onion',67,83,8.5,{hid:1});mk('i_tomato','p_tomato',76,83.5,8.5,{hid:1});
-mk('board','board',90,78,15,{hid:1,z:4});
-mk('i_tea','p_tea',76,71,7,{hid:1});mk('i_mint','p_mint',84,72,8,{hid:1});mk('i_sugar','p_sugar',91,70.5,5.5,{hid:1});
-mk('kbag','kbag',57,85.5,14);mk('tbag','tbag',86,86,12.5);
+mk('i_rice','p_rice',62,70,12,{hid:1});mk('i_chicken','p_chicken',71.5,71,9,{hid:1});mk('i_spices','p_spices',78.5,69.5,4.5,{hid:1});
+mk('i_onion','p_onion',65,77,8,{hid:1});mk('i_tomato','p_tomato',73.5,77.5,8,{hid:1});
+mk('board','board',85,74.5,14,{hid:1,z:4});
+mk('i_tea','p_tea',63,70,7,{hid:1});mk('i_mint','p_mint',71,71,8,{hid:1});mk('i_sugar','p_sugar',78,69.5,5.5,{hid:1});
+mk('kbag','kbag',62,83,11.5);mk('tbag','tbag',86,83,11.5);
 mk('shovel','shovel',8,68,8,{hid:1});
 mk('fur','fur',93,57,16,{z:3});IT.fur.style.filter='none';IT.fur.style.opacity='0';
-const BAGN={bag:'شنطة الكشتة',kbag:'كيس الكبسة',tbag:'كيس الشاهي'};
-setTimeout(()=>{['bag','kbag','tbag'].forEach(k=>{label(k,BAGN[k]);IT[k]._l.style.top='calc('+IT[k].style.top+' + '+(k==='bag'?11.5:8.6)+'cqw)'})},50);
-mk('wrap','wrap',40,75,18,{hid:1,z:7});
-mk('kabsa','kabsa',72,79,22,{hid:1,z:6});
+const BAGS=['camp','bag','kbag','tbag'],BAGN={camp:'شنطة العزبة',bag:'كيس الشوي',kbag:'كيس الكبسة',tbag:'كيس الشاهي'},LOFF={camp:9.5,bag:11.2,kbag:10.4,tbag:10.4};
+setTimeout(()=>{BAGS.forEach(k=>{label(k,BAGN[k]);IT[k]._l.style.top='calc('+IT[k].style.top+' + '+LOFF[k]+'cqw)'})},50);
+mk('wrap','wrap',40,73,17,{hid:1,z:7});
+mk('kabsa','kabsa',66,73.5,20,{hid:1,z:6});
 mk('shas','shas_full',130,43,42,{z:2});IT.shas.querySelector('img').style.filter='brightness(.7) sepia(.2) saturate(1.1)';IT.shas.style.transition='left 3.6s cubic-bezier(.25,.8,.35,1)';
 
 /* ---------- STATE ---------- */
@@ -274,12 +275,13 @@ const st={ing:0,tea_ing:0,open:0,coal:0,fire:0,wood:0,out:0,
 const tips=['ولّع النار… الولاعة جنب الحطب 🔥','افتح أي كيس… وخلّص طبخته قبل اللي بعده','دوّر زين… خبّينا الأكواد بين الأغراض 👀','ارفع راسك للسما 🌌'];
 let tipI=0;function tip(t){$('#tip').textContent=t}
 function nextTip(){if(!st.fire)return tip(tips[0]);if(allDone())return tip(st.out?'صحتين وعافية 🌙':'شبعتوا؟ طفّوا النار بالمجرفة 🪣');if(st.active)return tip(ACT[st.active]);if(!Object.keys(st.done).length)return tip(tips[1]);tip('افتح الكيس اللي بعده 🛍️')}
-const ACT={bag:'اشوِ الشيش وسوّ لفّة الكشتة 🥙',kbag:'حط مقادير الكبسة في القدر 🍛',tbag:'سوّ الشاهي على النار 🫖'};
-function allDone(){return st.done.bag&&st.done.kbag&&st.done.tbag}
+const ACT={camp:'افرش السفرة 🧺',bag:'اشوِ الشيش وسوّ لفّة الكشتة 🥙',kbag:'حط مقادير الكبسة في القدر 🍛',tbag:'سوّ الشاهي على النار 🫖'};
+function allDone(){return BAGS.every(b=>st.done[b])}
 function gate(k){if(!st.fire){shake(k);say('ولّع النار أول 🔥 الولاعة جنب الحطب');return false}if(st.done[k]){shake(k);say('خلّصنا هالكيس ✅ شوف اللي بعده');return false}if(st.active&&st.active!==k){shake(k);vib(40);say('خلّص '+BAGN[st.active]+' أول 😤 كل شي بوقته');return false}return true}
-function bagStart(k){st.active=k;['bag','kbag','tbag'].forEach(b=>{IT[b].classList.remove('pulse');if(b!==k&&!st.done[b])IT[b].classList.add('lock')});nextTip()}
-function bagDone(k){if(st.done[k])return;st.done[k]=1;st.active=null;IT[k].classList.add('done');label(k,BAGN[k]+' ✅');IT[k]._l.style.top='calc('+IT[k].style.top+' + '+(k==='bag'?11.5:8.6)+'cqw)';const rest=['bag','kbag','tbag'].filter(b=>!st.done[b]);rest.forEach(b=>{IT[b].classList.remove('lock');IT[b].classList.add('pulse')});setTimeout(()=>{if(rest.length)say('كفو! خلصت '+BAGN[k]+' ✅ افتح اللي بعده 🛍️',2600);else{say('خلصت الطبخات كلها 👏 كُل واشرب… وبعدين طفّ النار',3000);show('shovel');IT.shovel.classList.add('pulse')}nextTip()},1800)}
+function bagStart(k){st.active=k;BAGS.forEach(b=>{IT[b].classList.remove('pulse');if(b!==k&&!st.done[b])IT[b].classList.add('lock')});nextTip()}
+function bagDone(k){if(st.done[k])return;st.done[k]=1;st.active=null;IT[k].classList.add('done');label(k,BAGN[k]+' ✅');IT[k]._l.style.top='calc('+IT[k].style.top+' + '+LOFF[k]+'cqw)';const rest=BAGS.filter(b=>!st.done[b]);if(rest.length===2)setTimeout(()=>clip('mid'),2600);rest.forEach(b=>{IT[b].classList.remove('lock');IT[b].classList.add('pulse')});setTimeout(()=>{if(rest.length)say('كفو! خلصت '+BAGN[k]+' ✅ افتح اللي بعده 🛍️',2600);else{say('خلصت الطبخات كلها 👏 كُل واشرب… وبعدين طفّ النار',3000);show('shovel');IT.shovel.classList.add('pulse')}nextTip()},1800)}
 setInterval(nextTip,6000);
+let passT=0,passDone=false;setInterval(()=>{if(passDone||!st.fire||st.out||document.hidden)return;passT+=5;if(passT>=50&&!busy()){passDone=true;clip('pass',.8)}},5000);
 
 let shasDone=false;
 function shasCome(){if(shasDone||st.out)return;track('shas');shasDone=true;clip('shas');const d=IT.shas;d.classList.add('drive');d.style.left='24%';setTimeout(()=>say('وصل الشاص 🛻 الشباب جوا!',2600),3000)}
@@ -289,14 +291,14 @@ function spread(ids,from){ids.forEach((k,i)=>{const d=IT[k],x=d.style.left,y=d.s
 function chop(){const id=st.onBoard;if(!id)return;st.chops++;shake('board');vib(15);IT[id].style.transform='translate(-50%,-50%) scale('+(1-st.chops*.08)+')';
  if(st.chops<3){say('قطّع… '+st.chops+'/3 🔪');return}
  const d=IT[id];d._cut=1;setImg(id,id==='i_onion'?'onion_c':'tomato_c');d.style.transform='translate(-50%,-50%)';say((id==='i_onion'?'البصل':'الطماطم')+' تقطّع ✅ حطه في القدر');st.onBoard=null}
-function tapKbag(){if(st.kopen&&!st.done.kbag){shake('kbag');say('المقادير على السفرة… حطها في القدر 🍛');return}if(!gate('kbag'))return;st.kopen=1;bagStart('kbag');track('bag_kabsa');spread(['i_rice','i_chicken','i_spices','i_onion','i_tomato','board'],[57,85.5]);say('مقادير الكبسة على السفرة… حطها في القدر 🍛')}
-function tapTbag(){if(st.topen&&!st.done.tbag){shake('tbag');say('الشاهي والنعناع والسكر على السفرة… حطهم في البراد 🫖');return}if(!gate('tbag'))return;st.topen=1;bagStart('tbag');track('bag_tea');spread(['i_tea','i_mint','i_sugar'],[86,86]);say('أغراض الشاهي على السفرة 🫖 حطها في البراد')}
+function tapKbag(){if(st.kopen&&!st.done.kbag){shake('kbag');say('المقادير على السفرة… حطها في القدر 🍛');return}if(!gate('kbag'))return;st.kopen=1;bagStart('kbag');track('bag_kabsa');spread(['i_rice','i_chicken','i_spices','i_onion','i_tomato','board'],[62,83]);say('مقادير الكبسة على السفرة… حطها في القدر 🍛')}
+function tapTbag(){if(st.topen&&!st.done.tbag){shake('tbag');say('الشاهي والنعناع والسكر على السفرة… حطهم في البراد 🫖');return}if(!gate('tbag'))return;st.topen=1;bagStart('tbag');track('bag_tea');spread(['i_tea','i_mint','i_sugar'],[86,83]);say('أغراض الشاهي على السفرة 🫖 حطها في البراد')}
 const NM={i_rice:'رز أبو كاس',i_chicken:'دجاج اليوم',i_spices:'بهارات الكبسة',i_onion:'بصل',i_tomato:'طماطم',i_tea:'شاي ربيع',i_mint:'نعناع',i_sugar:'سكر الأسرة'},IMG={i_rice:'p_rice',i_chicken:'p_chicken',i_spices:'p_spices',i_onion:'p_onion',i_tomato:'p_tomato',i_tea:'p_tea',i_mint:'p_mint',i_sugar:'p_sugar'};
 const KN=5,TN=3;
 function addIng(id){const d=IT[id];if(d._used)return;
  if((id==='i_onion'||id==='i_tomato')&&!d._cut){
   if(st.onBoard&&st.onBoard!==id){shake(id);say('خلّص اللي على اللوح أول 🔪');return}
-  if(!st.onBoard){st.onBoard=id;st.chops=0;d._home=[d.style.left,d.style.top,d.style.width];mv(id,88,76.5,8);d.style.zIndex=6;say('على اللوح… قطّعه 🔪 (اضغط اللوح)');return}
+  if(!st.onBoard){st.onBoard=id;st.chops=0;d._home=[d.style.left,d.style.top,d.style.width];mv(id,84,73,7.5);d.style.zIndex=6;say('على اللوح… قطّعه 🔪 (اضغط اللوح)');return}
   chop();return}d._used=1;const x=parseFloat(d.style.left),y=parseFloat(d.style.top),w=parseFloat(d.style.width);show(id,false);
  if(id==='i_tea'||id==='i_sugar'||id==='i_mint'){if(st.kettle>0){d._used=0;show(id);say('البراد على النار… كان حطيتهم قبل 😅');return}
   const kx=parseFloat(IT.kettle.style.left),ky=parseFloat(IT.kettle.style.top);say(NM[id]+' ✅');
@@ -313,14 +315,18 @@ function tap(id){ac();
  switch(id){
  case 'bag':
   if(!st.open){if(!gate('bag'))break;st.open=1;bagStart('bag');track('bag_main');
-   ['skew','corn','marsh','bread','toum','potato','pepsi'].forEach((k,i)=>{const d=IT[k],x=d.style.left,y=d.style.top;d.style.left='16%';d.style.top='81.5%';setTimeout(()=>{show(k);requestAnimationFrame(()=>{d.style.left=x;d.style.top=y})},120+i*90)});
-   say('طلّعنا أغراض الشوي 🍢 اشوِ الشيش وسوّ لفّة');nextTip();
-  }else if(st.done.bag){shake('bag');say('الشنطة فضت… كل شي برا 😉')}else{shake('bag');say('الأغراض برا… اشوِ الشيش وسوّ اللفّة 🥙')}
+   ['skew','corn','marsh','bread','toum','potato','pepsi'].forEach((k,i)=>{const d=IT[k],x=d.style.left,y=d.style.top;d.style.left='38%';d.style.top='83%';setTimeout(()=>{show(k);requestAnimationFrame(()=>{d.style.left=x;d.style.top=y})},120+i*90)});
+   say('أغراض الشوي على السفرة 🍢 اشوِ الشيش وسوّ لفّة');nextTip();
+  }else if(st.done.bag){shake('bag');say('الكيس فضى… بس نينجا يجيب غيره بدقايق 😉')}else{shake('bag');say('الأغراض برا… اشوِ الشيش وسوّ اللفّة 🥙')}
   break;
+ case 'camp':
+  if(st.camp){shake('camp');say('السفرة مفروشة والصحون جاهزة ✅');break}
+  if(!gate('camp'))break;st.camp=1;bagStart('camp');track('bag_camp');IT.sufra.style.transform='translate(-50%,-50%) scale(.2)';show('sufra');requestAnimationFrame(()=>requestAnimationFrame(()=>{IT.sufra.style.transition='transform .8s cubic-bezier(.3,1.3,.5,1),opacity .5s';IT.sufra.style.transform='translate(-50%,-50%)'}));
+  setTimeout(()=>{spread(['plate1','plate2','plate3'],[14,80])},700);say('فرشنا السفرة وطلّعنا الصحون 🍽️');setTimeout(()=>bagDone('camp'),1600);break;
  case 'lighter':
   if(st.out){say('النار طافية… الكشتة خلصت 🌙');break}
   if(st.fire){say(['النار شابّة… وش تبي تولّع بعد؟ 😂','لا تولّع الشاص الله يهديك 😂'][Math.floor(Math.random()*2)]);break}
-  IT.lighter.classList.remove('pulse');sfx('ignite');mv('lighter',28,58,11);setTimeout(()=>{fireOn();clip('fire');mv('lighter',46,66.5,10);award('fire');['bag','kbag','tbag'].forEach(b=>IT[b].classList.add('pulse'));setTimeout(()=>{say('النار شبّت 🔥 افتح أي كيس… وخلّص طبخته أول',3000);nextTip()},2200)},900);break;
+  IT.lighter.classList.remove('pulse');sfx('ignite');mv('lighter',28,58,11);setTimeout(()=>{fireOn();clip('fire');mv('lighter',45,63.5,10);award('fire');BAGS.forEach(b=>IT[b].classList.add('pulse'));setTimeout(()=>{say('النار شبّت 🔥 افتح أي كيس… وخلّص طبخته أول',3000);nextTip()},2200)},900);break;
  case 'skew': tapSkew();break;
  case 'corn': tapCorn();break;
  case 'marsh': tapMarsh();break;
@@ -337,7 +343,7 @@ function tap(id){ac();
  case 'cooker': tapCooker();break;
  case 'kabsa':
   if(st.bites>=4){sfx('boing');say('شبعت؟ ولا تبي صحن ثاني 😂');break}
-  st.bites++;sfx('nom');vib(20);IT.kabsa.style.transform='translate(-50%,-50%) scale('+(1-st.bites*.05)+')';
+  st.bites++;if(st.bites===1)clip('eat');vib(20);IT.kabsa.style.transform='translate(-50%,-50%) scale('+(1-st.bites*.05)+')';
   say(['بسم الله 😋','يا حلاتها… استوت صح','كبسة القدر ما يعلى عليها','الحمدلله… صحتين'][st.bites-1]);if(st.bites>=2)st.ate=1;break;
  case 'bread': case 'toum': addWrap(id);break;
  case 'wrap':
@@ -363,7 +369,7 @@ function tapSkew(){
   if(t<4){sfx('boing');shake('skew');say(['اصبر عليها يا رجّال 😤','نيّة! خلها تستوي','على هونك… للحين حمرا'][Math.floor(Math.random()*3)]);return}
   if(st.skew===1){st.skew=2;st.skT=0;IT.skew.style.transform='translate(-50%,-50%) scaleY(-1)';IT.skew.classList.remove('ready');sfx('sizzle');say('قلبتها… الحين الجهة الثانية');setImg('skew','skew_cooked');IT.skew.style.filter='brightness(.75) saturate(.8)';return}
   // take off
-  st.skew=3;clearInterval(skI);bar('skew',null);IT.skew.classList.remove('ready');IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';mv('skew',40,72,16);IT.skew.style.zIndex=5;
+  st.skew=3;clearInterval(skI);bar('skew',null);IT.skew.classList.remove('ready');IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';mv('skew',39,70,15);IT.skew.style.zIndex=5;
   if(!st.burnt)award('grill');say('شيش مستوي على الجمر… سوّ منه سندويشة 🥙');return}
  if(st.skew===3){addWrap('skew')}
 }
@@ -372,14 +378,14 @@ function skTick(){st.skT+=.25;const t=st.skT;bar('skew',t/9,-6);
  if(st.skew===1&&t>=2)IT.skew.style.filter='brightness('+Math.max(.55,1-t*.05)+')';
  if(t>=1&&Math.random()<.15)steamAt(23,55,1);
  if(t>=9){clearInterval(skI);bar('skew',null);st.burnt=1;IT.skew.classList.remove('ready');IT.skew.style.filter='brightness(.18) saturate(.3)';clip('lost');vib([50,40,50]);say('هذي فحمة مو لحمة 😂 نينجا جاب لك أسياخ جديدة',3200);
-  setTimeout(()=>{st.skew=0;st.burnt=0;IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';setImg('skew','skew_raw');mv('skew',40,72,16);IT.skew.style.zIndex=5;sfx('pop')},1800)}}
+  setTimeout(()=>{st.skew=0;st.burnt=0;IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';setImg('skew','skew_raw');mv('skew',39,70,15);IT.skew.style.zIndex=5;sfx('pop')},1800)}}
 
 // corn
 let cnI;
 function tapCorn(){
  if(st.corn===0){if(!st.fire){shake('corn');sfx('honk');say('الذرة تبي جمر… ولّع النار');return}st.corn=1;st.cornT=0;clip('corn');mv('corn',13,58.5,12);IT.corn.style.transform='translate(-50%,-50%) rotate(-12deg)';IT.corn.style.zIndex=6;sfx('sizzle');clearInterval(cnI);cnI=setInterval(()=>{st.cornT+=.25;bar('corn',st.cornT/6,-5);if(st.cornT>=6){clearInterval(cnI);bar('corn',null);st.corn=2;setImg('corn','corn_grilled');IT.corn.classList.add('ready');sfx('pop');say('الذرة تحمّصت 🌽 خذها!')}},250);return}
  if(st.corn===1){sfx('boing');say('للحين ما تحمّصت… صبر 🌽');return}
- if(st.corn===2){st.corn=3;IT.corn.classList.remove('ready');mv('corn',28,75.5,10);IT.corn.style.transform='translate(-50%,-50%)';award('corn');return}
+ if(st.corn===2){st.corn=3;IT.corn.classList.remove('ready');mv('corn',31,74.5,9);IT.corn.style.transform='translate(-50%,-50%)';award('corn');return}
  if(st.corn===3){sfx('crunch');say('قرمش قرمش 🌽');show('corn',false)}
 }
 // marshmallow
@@ -391,15 +397,15 @@ function tapMarsh(){
    if(t>=6.5&&st.marsh===2){st.marsh=4;IT.marsh.classList.remove('ready');IT.marsh.style.filter='brightness(.2) saturate(.2)';}
    if(t>=8){clearInterval(msI);bar('marsh',null);clip('lost');say('هذا مارشميلو ولا جمرة؟ 😂 جرّب واحد ثاني',3000);setTimeout(resetMarsh,1500)}},250);return}
  if(st.marsh===1){sfx('boing');say('للحين أبيض… خلّه يذهّب');return}
- if(st.marsh===2){clearInterval(msI);bar('marsh',null);st.marsh=3;IT.marsh.classList.remove('ready');IT.marsh.style.transform='translate(-50%,-50%)';mv('marsh',52,75,12);award('marsh');return}
+ if(st.marsh===2){clearInterval(msI);bar('marsh',null);st.marsh=3;IT.marsh.classList.remove('ready');IT.marsh.style.transform='translate(-50%,-50%)';mv('marsh',51,68.5,11);award('marsh');return}
  if(st.marsh===3){sfx('nom');say('يذوب ذوب 🤤');setTimeout(resetMarsh,600)}
 }
-function resetMarsh(){st.marsh=0;IT.marsh.style.filter='';IT.marsh.style.transform='translate(-50%,-50%)';setImg('marsh','marsh_raw');mv('marsh',52,75,12);IT.marsh.style.zIndex=5}
+function resetMarsh(){st.marsh=0;IT.marsh.style.filter='';IT.marsh.style.transform='translate(-50%,-50%)';setImg('marsh','marsh_raw');mv('marsh',51,68.5,11);IT.marsh.style.zIndex=5}
 // potato (fun, no code)
 function tapPotato(){
  if(st.potato===0){if(!st.fire){shake('potato');sfx('honk');say('ادفنها تحت الجمر… بس ولّع أول');return}st.potato=1;mv('potato',30,60.5,7);IT.potato.style.zIndex=2;IT.potato.style.opacity='.55';say('دفنّاها في الجمر… انتظرها 🥔');setTimeout(()=>{st.potato=2;IT.potato.style.opacity='1';IT.potato.classList.add('ready')},9000);return}
  if(st.potato===1){sfx('boing');say('توّك دافنها 😂');return}
- if(st.potato===2){st.potato=3;IT.potato.classList.remove('ready');mv('potato',56,70,6);IT.potato.style.zIndex=5;sfx('slide');vib([40,30,40]);say('آآآح حرّة! انتبه أصابعك 🥵');return}
+ if(st.potato===2){st.potato=3;IT.potato.classList.remove('ready');mv('potato',56,66.5,5);IT.potato.style.zIndex=5;sfx('slide');vib([40,30,40]);say('آآآح حرّة! انتبه أصابعك 🥵');return}
  if(st.potato===3){sfx('nom');say('بطاطس الجمر… ما لها حل 😋');show('potato',false)}
 }
 // tea
@@ -414,7 +420,7 @@ function tapKettle(){
  if(st.kettle===4){sfx('honk');say('البراد خلص… شربت ثلاث استكانات 😂')}
 }
 function pourTea(){clip('tea');const K=IT.kettle,T=IT.tray,st0=K.style.transition;K.style.transition='left .6s ease-in-out,top .6s ease-in-out,transform .45s ease';K.style.zIndex=9;
- const tw=14,th=14*389/500*864/1536,tx=parseFloat(T.style.left),ty=parseFloat(T.style.top);
+ const tw=13,th=13*389/500*864/1536,tx=parseFloat(T.style.left),ty=parseFloat(T.style.top);
  const pos=GL.map(([x,y])=>[tx+(x/100-.5)*tw,ty+(y/100-.5)*th]);
  const fills=T.querySelectorAll('img.fill'),sm=$('#stream');let k=0;
  function next(){if(k>=pos.length){sm.style.height='0';K.style.transform='translate(-50%,-50%)';setTimeout(()=>{mv('kettle',58,57.5,11);setTimeout(()=>{K.style.transition=st0;K.style.zIndex=''},700);st.kettle=4;st.drank=1;award('tea');bagDone('tbag')},450);return}
@@ -428,7 +434,7 @@ function tapCooker(auto){
  if(st.kabsa)return;
  if(st.cooker===0&&st.ing<KN){shake('cooker');say(st.kopen?'حط المقادير من السفرة في القدر 🍛':'القدر فاضي… افتح كيس الكبسة 🛍️');return}
  if(st.cooker===0&&!auto){startCook();return}
- if(st.cooker===0){label('cooker','');st.cooker=1;st.wh=0;clip('cooker');say('القدر على النار… خلها تستوي 🍛');let t=0;clearInterval(ckI);ckI=setInterval(()=>{t++;bar('cooker',t/16,-9);if(t%3===0)steamAt(22.5,51,2);if(t%4===0)shake('cooker');if(t>=16){clearInterval(ckI);bar('cooker',null);st.cooker=2;steamAt(22.5,51,5);setTimeout(()=>{show('cooker',false);st.kabsa=1;show('board',false);['plate1','plate2'].forEach(p=>show(p));show('kabsa');award('kabsa');say('خلصت طبخ الكبسة 🍛 اقلطوا!');bagDone('kbag')},900)}},600);return}
+ if(st.cooker===0){label('cooker','');st.cooker=1;st.wh=0;clip('cooker');say('القدر على النار… خلها تستوي 🍛');let t=0;clearInterval(ckI);ckI=setInterval(()=>{t++;bar('cooker',t/16,-9);if(t%3===0)steamAt(22.5,51,2);if(t%4===0)shake('cooker');if(t>=16){clearInterval(ckI);bar('cooker',null);st.cooker=2;steamAt(22.5,51,5);setTimeout(()=>{show('cooker',false);st.kabsa=1;show('board',false);show('kabsa');award('kabsa');say('خلصت طبخ الكبسة 🍛 اقلطوا!');bagDone('kbag')},900)}},600);return}
  if(st.cooker===1){shake('cooker');say(['لا تفتحه… خله يستوي 😤','للحين ما استوت… صبر','الرز للحين نيّ 😂'][Math.floor(Math.random()*3)]);return}
 }
 // sandwich
@@ -439,14 +445,14 @@ function addWrap(id){
  st.wrapParts[id]=1;sfx('pop');IT[id].style.filter='drop-shadow(0 0 2cqw #1ECAD3)';
  const p=st.wrapParts;const need=['bread','skew','toum'].filter(k=>!p[k]);
  if(need.length){const nm={bread:'الخبز',skew:'الشيش المشوي',toum:'الثومية'};say('ناقصك: '+need.map(k=>nm[k]).join(' و '));if(need.includes('skew')&&st.skew!==3)say('اشوِ الشيش أول 🍢 بعدين نلفّها');return}
- st.wrapped=1;['bread','skew','toum'].forEach(k=>{mv(k,40,75);IT[k].style.filter=''});sfx('whoosh');
+ st.wrapped=1;['bread','skew','toum'].forEach(k=>{mv(k,40,73);IT[k].style.filter=''});sfx('whoosh');
  setTimeout(()=>{['skew','toum'].forEach(k=>show(k,false));IT.bread.style.opacity='.0';show('wrap');award('wrap');say('لفّة الكشتة جاهزة 🥙 كلها!');bagDone('bag')},700);
 }
 // shovel = big
 function tapShovel(){
  if(st.out)return;
  if(!st.fire){sfx('honk');say('النار أصلاً طافية 😂');return}
- const left=[];['bag','kbag','tbag'].forEach(b=>{if(!st.done[b])left.push(BAGN[b])});if(!left.length){if(!st.ate)left.push('أكل الكبسة');if(!st.wrapEat)left.push('أكل اللفّة')}
+ const left=[];BAGS.forEach(b=>{if(!st.done[b])left.push(BAGN[b])});if(!left.length){if(!st.ate)left.push('أكل الكبسة');if(!st.wrapEat)left.push('أكل اللفّة')}
  if(left.length){shake('shovel');sfx('trombone');say('توّك ما شبعت! 😤 باقي: '+left.join(' و '),3000);return}
  st.out=1;IT.shovel.classList.remove('pulse');mv('shovel',25,55,11);IT.shovel.style.transform='translate(-50%,-50%) rotate(-40deg)';sfx('shovel');
  for(let i=0;i<26;i++){const s=document.createElement('div');s.className='sand';s.style.left=(52+(Math.random()*16-8))+'%';s.style.top=(52+Math.random()*4)+'%';S.appendChild(s);s.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*6-3)+'cqw,'+(6+Math.random()*6)+'cqw)',opacity:.2}],{duration:700+Math.random()*400,fill:'forwards'});setTimeout(()=>s.remove(),1200)}
