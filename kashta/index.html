@@ -283,7 +283,7 @@ function bagDone(k){if(st.done[k])return;st.done[k]=1;st.active=null;IT[k].class
 setInterval(nextTip,6000);
 let passT=0,passDone=false;setInterval(()=>{if(passDone||!st.fire||st.out||document.hidden)return;passT+=5;if(passT>=50&&!busy()){passDone=true;clip('pass',.8)}},5000);
 
-let shasDone=false;
+let shasDone=false,lostDone=false;function lostOnce(){if(lostDone)return;lostDone=true;clip('lost')}
 function shasCome(){if(shasDone||st.out)return;track('shas');shasDone=true;clip('shas');const d=IT.shas;d.classList.add('drive');d.style.left='24%';setTimeout(()=>say('وصل الشاص 🛻 الشباب جوا!',2600),3000)}
 function fly(img,from,to,w,cb){const d=document.createElement('div');d.className='it';d.style.cssText='left:'+from[0]+'%;top:'+from[1]+'%;width:'+w+'cqw;z-index:12;pointer-events:none;transition:left .75s cubic-bezier(.3,0,.4,1),top .75s cubic-bezier(.2,-0.6,.6,1),width .75s,opacity .3s .6s';d.innerHTML='<img src="img/'+img+'.webp">';$('#items').appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.left=to[0]+'%';d.style.top=to[1]+'%';d.style.width=(w*.45)+'cqw';d.style.opacity='0'}));setTimeout(()=>{d.remove();cb&&cb()},900)}
 const KING=[['p_rice','رز أبو كاس'],['p_chicken','دجاج اليوم'],['p_spices','بهارات الكبسة']],TING=[['p_tea','شاي ربيع'],['p_sugar','سكر الأسرة']];
@@ -377,7 +377,7 @@ function skTick(){st.skT+=.25;const t=st.skT;bar('skew',t/9,-6);
  if(t>=4&&t<8)IT.skew.classList.add('ready');
  if(st.skew===1&&t>=2)IT.skew.style.filter='brightness('+Math.max(.55,1-t*.05)+')';
  if(t>=1&&Math.random()<.15)steamAt(23,55,1);
- if(t>=9){clearInterval(skI);bar('skew',null);st.burnt=1;IT.skew.classList.remove('ready');IT.skew.style.filter='brightness(.18) saturate(.3)';clip('lost');vib([50,40,50]);say('هذي فحمة مو لحمة 😂 نينجا جاب لك أسياخ جديدة',3200);
+ if(t>=9){clearInterval(skI);bar('skew',null);st.burnt=1;IT.skew.classList.remove('ready');IT.skew.style.filter='brightness(.18) saturate(.3)';lostOnce();vib([50,40,50]);say('هذي فحمة مو لحمة 😂 نينجا جاب لك أسياخ جديدة',3200);
   setTimeout(()=>{st.skew=0;st.burnt=0;IT.skew.style.filter='';IT.skew.style.transform='translate(-50%,-50%)';setImg('skew','skew_raw');mv('skew',39,70,15);IT.skew.style.zIndex=5;sfx('pop')},1800)}}
 
 // corn
@@ -395,7 +395,7 @@ function tapMarsh(){
   clearInterval(msI);msI=setInterval(()=>{st.marshT+=.25;const t=st.marshT;bar('marsh',t/8,-4);
    if(t>=3.5&&t<6.5){if(st.marsh===1){setImg('marsh','marsh_toast');IT.marsh.classList.add('ready');st.marsh=2}}
    if(t>=6.5&&st.marsh===2){st.marsh=4;IT.marsh.classList.remove('ready');IT.marsh.style.filter='brightness(.2) saturate(.2)';}
-   if(t>=8){clearInterval(msI);bar('marsh',null);clip('lost');say('هذا مارشميلو ولا جمرة؟ 😂 جرّب واحد ثاني',3000);setTimeout(resetMarsh,1500)}},250);return}
+   if(t>=8){clearInterval(msI);bar('marsh',null);lostOnce();say('هذا مارشميلو ولا جمرة؟ 😂 جرّب واحد ثاني',3000);setTimeout(resetMarsh,1500)}},250);return}
  if(st.marsh===1){sfx('boing');say('للحين أبيض… خلّه يذهّب');return}
  if(st.marsh===2){clearInterval(msI);bar('marsh',null);st.marsh=3;IT.marsh.classList.remove('ready');IT.marsh.style.transform='translate(-50%,-50%)';mv('marsh',51,68.5,11);award('marsh');return}
  if(st.marsh===3){sfx('nom');say('يذوب ذوب 🤤');setTimeout(resetMarsh,600)}
@@ -469,7 +469,7 @@ pit.addEventListener('pointerdown',()=>{ac();if(!st.fire){say('الحطب جاه
 $('#moon').addEventListener('pointerdown',()=>{ac();sfx('sparkle');say('القمر حلو… بس الأكل أحلى 🌙')});
 // shooting star
 let starOn=false;
-function launchStar(){if(st.out||found.star&&Math.random()<.6){return}const s=$('#star');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');starOn=true;clip('star');setTimeout(()=>{if(starOn&&!found.star){say('راح عليك! انتظر الجاي 🌠');clip('lost')}starOn=false;s.classList.remove('go')},2400)}
+function launchStar(){if(st.out||found.star&&Math.random()<.6){return}const s=$('#star');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');starOn=true;if(!found.star)clip('star');setTimeout(()=>{if(starOn&&!found.star){say('راح عليك! انتظر الجاي 🌠')}starOn=false;s.classList.remove('go')},2400)}
 $('#star').addEventListener('pointerdown',e=>{e.stopPropagation();if(!starOn)return;starOn=false;$('#star').classList.remove('go');sfx('sparkle');if(!award('star'))say('تمنّيت؟ 🌠')});
 setInterval(()=>{if(st.fire&&count()>=2&&!document.hidden)launchStar()},17000);
 
