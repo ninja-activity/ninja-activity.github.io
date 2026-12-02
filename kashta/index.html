@@ -138,7 +138,7 @@ img.bi{height:1.25em;width:auto;vertical-align:-.28em;margin:0 .1em}
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=$('#stage');
-const KEY='nj_kashta_v1';
+const KEY='nj_kashta_v2';
 /* tracking: counts per device on abacus (free counter). ?test marks this device as team test and stops counting */
 const TNS='ninja-kashta';
 try{if(/[?&]test\b/.test(location.search))localStorage.setItem('nj_test','1');if(/[?&]untest\b/.test(location.search))localStorage.removeItem('nj_test')}catch(e){}
@@ -148,7 +148,7 @@ track('visitors');track('views',1);
 track('dev_'+(ipad?'ipad':/iPhone|iPod/.test(u)?'iphone':/Android/.test(u)?'android':'desktop'));
 track('app_'+(/TikTok|musical_ly|BytedanceWebview/i.test(u)?'tiktok':/Snapchat/i.test(u)?'snap':/Instagram/i.test(u)?'insta':/\bFBAN|FBAV/i.test(u)?'facebook':/Twitter/i.test(u)?'x':/WhatsApp/i.test(u)?'whatsapp':'browser'))}catch(e){}})();
 function countPlay(){try{if(localStorage.getItem('nj_test'))return;const n=(+localStorage.getItem('nj_plays')||0)+1;localStorage.setItem('nj_plays',n);track('plays',1);[2,3,5,10].forEach(k=>{if(n===k)track('rep'+k)})}catch(e){}}
-/*CODES*/const CODES={fire:'NINJAKSH01',grill:'NINJAKSH02',wrap:'NINJAKSH03',corn:'NINJAKSH04',tea:'NINJAKSH05',kabsa:'NINJAKSH06',marsh:'NINJAKSH07',fur:'NINJAKSH08',star:'NINJAKSH09',big:'NINJAKSHBIG'};/*END*/
+/*CODES*/const CODES=((b,k)=>{try{const d=atob(b.split('').reverse().join(''));let o='';for(let i=0;i<d.length;i++)o+=String.fromCharCode(d.charCodeAt(i)^k[i%k.length]^((i*7)&255));return JSON.parse(o)}catch(e){return{}}})('=sk38A08Rnxv49OFqKvSewuRaLoiaDDsLfij9qTNE+W2W9xxJHn0ykvEtVFe6LCZQqjFs+029ZbEWfmLc+x7YsOjCzPW5bGgQdzumLU7WFaOCzpZQqU6rI6x1j3pvTQ8OqRFUayvkk+cl4o12cpZyZGTyW1A63HEF/fU5CheuKBXvjW15Ut/4PrImCqW4LZ4I6Dif99CiyZQYzDnmAWYWVpX',[37, 176, 62, 29, 14, 96, 148, 55, 194, 45, 151, 222, 44, 244, 114, 195, 98, 221, 248, 101, 29, 165, 86]);/*END*/
 const META={
  fire:['🔥','ولّعت النار!','نار الكشتة اشتغلت… والكود حقك'],
  grill:['🍢','شواء على أصوله','لا نيّة ولا محروقة… معلّم'],
