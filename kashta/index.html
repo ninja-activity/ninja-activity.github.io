@@ -148,7 +148,7 @@ track('visitors');track('views',1);
 track('dev_'+(ipad?'ipad':/iPhone|iPod/.test(u)?'iphone':/Android/.test(u)?'android':'desktop'));
 track('app_'+(/TikTok|musical_ly|BytedanceWebview/i.test(u)?'tiktok':/Snapchat/i.test(u)?'snap':/Instagram/i.test(u)?'insta':/\bFBAN|FBAV/i.test(u)?'facebook':/Twitter/i.test(u)?'x':/WhatsApp/i.test(u)?'whatsapp':'browser'))}catch(e){}})();
 function countPlay(){try{if(localStorage.getItem('nj_test'))return;const n=(+localStorage.getItem('nj_plays')||0)+1;localStorage.setItem('nj_plays',n);track('plays',1);[2,3,5,10].forEach(k=>{if(n===k)track('rep'+k)})}catch(e){}}
-/*CODES*/const CODES=((b,k)=>{try{const d=atob(b.split('').reverse().join(''));let o='';for(let i=0;i<d.length;i++)o+=String.fromCharCode(d.charCodeAt(i)^k[i%k.length]^((i*7)&255));return JSON.parse(o)}catch(e){return{}}})('=k0r3OGZNFfb5Mx2kmFkjiv/2a9swPCGJbFRZC53plLmqCN+UksaiEUXlZHOs7oZhLrBV87Mvef7ZkWhGJ6+gSKhSyNSKFW9aOREM86OX0l9MfzuvMkFh5K5162CtX3OqC79E9O2dLSfOS1ai8SK6VEDYi/BWLLMvVBvvFlhhxx91IpxNC48fPPNKI6KyY7SiNtXZkQ5XLznlhCJphmQWMo8',[137, 166, 126, 62, 6, 47, 44, 35, 127, 247, 60, 208, 227, 8, 51, 21, 143, 55, 82, 65, 215, 212, 84]);/*END*/
+/*CODES*/const VAULT={"fire":["JKpwUrtSP9qHx9DWtkC3LQ==","oUYFPbo4MpF+aEJU","d9CyBtXxo7mPJxgEIbNQQlDfue05Dg=="],"grill":["LMSMbaM95spNjyAgBpnBoA==","N5/M0UHprIAgta7H","DZ5L0JfTF6R8Gtq8LqDkoOAHJB2ndg=="],"wrap":["EUhAqMuwPviTYk7b6xKPzA==","SuboJhFLj3RtJ40P","FI28QqvZbgXV6ZBqmtFdyD2zRgYncg=="],"corn":["ac8nctYD18KQbTluFvUHYA==","i9Ht4OLHEvZHfZRg","5NiBvzUqM7ERKLoF0EgrHZU5vl4Vmw=="],"tea":["rFAWcayJy8IlBLfokQbMVw==","K5CpLZRW3y1tmKeB","eTVGpPL9/7jmbvr/tMQ7D/0ekC0/xQ=="],"kabsa":["/BsmRcmh/91Xm+YyqGrFVQ==","g9Pq6npQj1PBzpZF","I8h3klfQIkiWD6dMeOR9zHYw9V89RQ=="],"marsh":["eAhCawCYf5E7es77cZyAdA==","I+xC022t0tyI1Hhv","vKZ+Wylcx65RRhO04Fq3y5QZXKbR9Q=="],"fur":["/NWkzyD6gFYZLVNd4noRig==","uoGE3wt37CO1n9WH","HMaYEJ9SV19lmWxpYpbzR0FXHjaBFg=="],"star":["2ebI4KMKgGOrhWSbZRL8yg==","bjo5+ywYYiSumt/e","X4NQKJ36DJvoiCuvzoH4R5SyEmLuww=="],"big":["o/UuUIDbIfQ4hnGC+CqJsw==","+HER4wXqQJRUnpzI","9VeoV7NlCN693R4v4aVjENnq2aTt2Q=="]};const _P=(a=>a.map((c,i)=>String.fromCharCode(c^((i*31+7)&127))).join(''))([68, 20, 60, 14, 82, 96, 119, 11, 23, 78, 76, 50, 67, 95, 111, 107, 1, 79, 76, 13, 39, 115, 86, 10, 24, 86, 26, 9]);const CC={};async function getCode(k){if(CC[k])return CC[k];const [sl,iv,ct]=VAULT[k].map(x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)));const bk=await crypto.subtle.importKey('raw',new TextEncoder().encode(_P+':'+k),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:sl,iterations:120000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['decrypt']);return CC[k]=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct))}/*END*/
 const META={
  fire:['🔥','ولّعت النار!','نار الكشتة اشتغلت… والكود حقك'],
  grill:['🍢','شواء على أصوله','لا نيّة ولا محروقة… معلّم'],
@@ -219,11 +219,11 @@ function steamAt(x,y,n=3){for(let i=0;i<n;i++)setTimeout(()=>{const s=document.c
 let queue=[],showing=false;
 function award(k){if(found[k]){return false}found[k]=1;save();upd();track('code_'+k);const c=count();if(c===1)track('first_code');if(c===5)track('five_codes');if(c===10)track('all_codes');if(count()>=3&&!shasDone)setTimeout(shasCome,4500);queue.push(k);if(!showing)nextCode();return true}
 function nextCode(){const k=queue.shift();if(!k){showing=false;return}showing=true;const m=META[k];
- setTimeout(()=>{$('#cem').textContent=m[0];$('#ctl').textContent=m[1];$('#cds').textContent=m[2];$('#ccd').textContent=CODES[k];$('#cpy').textContent='انسخ الكود';$('#codeov').classList.remove('hide');k==='big'?sfx('win'):sfx('chime');confetti(k==='big'?220:90);vib([30,40,30])},500)}
-$('#cpy').onclick=()=>{track('copy_'+(ORDER.find(k=>CODES[k]===$('#ccd').textContent)||'x'));const t=$('#ccd').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNodeContents($('#ccd'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}).finally(()=>{$('#cpy').textContent='تم النسخ ✅ استخدمه في تطبيق نينجا'})};
+ Promise.all([getCode(k),new Promise(r=>setTimeout(r,500))]).then(([code])=>{$('#cem').textContent=m[0];$('#ctl').textContent=m[1];$('#cds').textContent=m[2];$('#ccd').textContent=code;$('#cpy').textContent='انسخ الكود';$('#codeov').classList.remove('hide');k==='big'?sfx('win'):sfx('chime');confetti(k==='big'?220:90);vib([30,40,30])})}
+$('#cpy').onclick=()=>{track('copy_'+(ORDER.find(k=>CC[k]===$('#ccd').textContent)||'x'));const t=$('#ccd').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNodeContents($('#ccd'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}).finally(()=>{$('#cpy').textContent='تم النسخ ✅ استخدمه في تطبيق نينجا'})};
 $('#cls').onclick=()=>{$('#codeov').classList.add('hide');if(lastBig){showFinal();return}nextCode()};
 let lastBig=false;
-$('#cnt').onclick=()=>{const L=$('#list');L.innerHTML='';ORDER.forEach(k=>{const d=document.createElement('div');d.className='row'+(found[k]?'':' no');d.innerHTML='<span>'+META[k][0]+' '+(found[k]?META[k][1]:'؟؟؟')+'</span>'+(found[k]?'<code>'+CODES[k]+'</code>':'<span>🔒</span>');L.appendChild(d)});$('#listov').classList.remove('hide')};
+$('#cnt').onclick=async()=>{await Promise.all(ORDER.filter(k=>found[k]).map(getCode));const L=$('#list');L.innerHTML='';ORDER.forEach(k=>{const d=document.createElement('div');d.className='row'+(found[k]?'':' no');d.innerHTML='<span>'+META[k][0]+' '+(found[k]?META[k][1]:'؟؟؟')+'</span>'+(found[k]?'<code>'+CC[k]+'</code>':'<span>🔒</span>');L.appendChild(d)});$('#listov').classList.remove('hide')};
 $('#lcl').onclick=()=>{$('#listov').classList.add('hide');if(document.querySelector('#lcl').dataset.f)location.reload()};
 // confetti
 const cv=$('#conf'),cx=cv.getContext('2d');let parts=[];
@@ -490,7 +490,7 @@ setInterval(()=>{if(st.fire&&count()>=2&&!document.hidden)launchStar()},17000);
 // start
 $('#go').onclick=()=>{track('players');countPlay();ac();loadClips();setTimeout(()=>clip('start'),150);$('#start').classList.add('hide');IT.lighter.classList.add('pulse');nextTip();sfx('pop')};
 if(count())setTimeout(()=>say('أكوادك محفوظة 🎟️ اضغط العدّاد فوق'),800);
-window.__st=st;window.__star=launchStar;
+if(location.hostname==='localhost'){window.__st=st;window.__star=launchStar}
 })();
 </script>
 </body>
