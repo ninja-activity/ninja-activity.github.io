@@ -143,6 +143,10 @@ const TNS='ninja-kashta';
 try{if(/[?&]test\b/.test(location.search))localStorage.setItem('nj_test','1');if(/[?&]untest\b/.test(location.search))localStorage.removeItem('nj_test')}catch(e){}
 function track(ev,every){try{if(localStorage.getItem('nj_test'))return;const f='njt_'+ev;if(!every){if(localStorage.getItem(f))return;localStorage.setItem(f,'1')}fetch('https://abacus.jasoncameron.dev/hit/'+TNS+'/'+ev,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(e){}}
 track('visitors');track('views',1);
+(function(){try{const u=navigator.userAgent||'',ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+track('dev_'+(ipad?'ipad':/iPhone|iPod/.test(u)?'iphone':/Android/.test(u)?'android':'desktop'));
+track('app_'+(/TikTok|musical_ly|BytedanceWebview/i.test(u)?'tiktok':/Snapchat/i.test(u)?'snap':/Instagram/i.test(u)?'insta':/\bFBAN|FBAV/i.test(u)?'facebook':/Twitter/i.test(u)?'x':/WhatsApp/i.test(u)?'whatsapp':'browser'))}catch(e){}})();
+function countPlay(){try{if(localStorage.getItem('nj_test'))return;const n=(+localStorage.getItem('nj_plays')||0)+1;localStorage.setItem('nj_plays',n);track('plays',1);[2,3,5,10].forEach(k=>{if(n===k)track('rep'+k)})}catch(e){}}
 /*CODES*/const CODES={fire:'NINJAKSH01',grill:'NINJAKSH02',wrap:'NINJAKSH03',corn:'NINJAKSH04',tea:'NINJAKSH05',kabsa:'NINJAKSH06',marsh:'NINJAKSH07',fur:'NINJAKSH08',star:'NINJAKSH09',big:'NINJAKSHBIG'};/*END*/
 const META={
  fire:['🔥','ولّعت النار!','نار الكشتة اشتغلت… والكود حقك'],
@@ -482,7 +486,7 @@ setInterval(()=>{if(st.fire&&count()>=2&&!document.hidden)launchStar()},17000);
  if(st.fire&&!st.out&&Math.random()<.25){x.fillStyle='rgba(255,200,90,.9)';x.fillRect(120+(Math.random()-.5)*100,40+Math.random()*120,2,2)}requestAnimationFrame(f)}f()})();
 
 // start
-$('#go').onclick=()=>{track('players');ac();loadClips();setTimeout(()=>clip('start'),150);$('#start').classList.add('hide');IT.lighter.classList.add('pulse');nextTip();sfx('pop')};
+$('#go').onclick=()=>{track('players');countPlay();ac();loadClips();setTimeout(()=>clip('start'),150);$('#start').classList.add('hide');IT.lighter.classList.add('pulse');nextTip();sfx('pop')};
 if(count())setTimeout(()=>say('أكوادك محفوظة 🎟️ اضغط العدّاد فوق'),800);
 window.__st=st;window.__star=launchStar;
 })();
