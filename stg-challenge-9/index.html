@@ -11,7 +11,7 @@
 @font-face{font-family:Vz;font-weight:900;src:url(a/00.woff2)}
 @font-face{font-family:Vz;font-weight:500;src:url(a/01.woff2)}
 @font-face{font-family:Pop;font-weight:700;src:url(a/02.woff2)}
-:root{color-scheme:dark;--ob:#0E1518;--dk:#1C262A;--ln:#435157;--barq:#39C1CB;--gold:#E6C16E;--gr:linear-gradient(105deg,#CBA135,#E6C16E 55%,#F1DA8E);--w:#fff;--mut:#B9C4C8;--g:#39C1CB;--b:#B9EAED;--f:#E6C16E;--p:#fff;--ok:#7CC79A;--red:#EC8A80}
+:root{color-scheme:dark;--ob:#0E1518;--dk:#1C262A;--ln:#435157;--barq:#39C1CB;--pu:#825EEC;--w:#fff;--mut:#B9C4C8;--g:#39C1CB;--b:#825EEC;--f:#E16E46;--p:#00A669;--ok:#7CC79A;--red:#EC8A80}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--ob);color:var(--w);font:500 17px/1.55 Vz,Tahoma,sans-serif;overflow-x:clip}
@@ -49,7 +49,9 @@ button:active,.btn:active{transform:translateY(2px)}button:disabled{opacity:.45;
 #ttl{position:relative;z-index:3;margin:-34px 20px 0;font-size:clamp(34px,10.5vw,46px);line-height:1.15}
 #cd{display:flex;gap:8px;direction:ltr}
 #cd div{flex:1;background:var(--dk);text-align:center;padding:10px 0 8px;font-size:14px;color:var(--mut)}
-#cd .n{display:block;font-size:38px;line-height:1.1;color:var(--gold)}
+#cd .n{display:block;font-size:38px;line-height:1.1;color:var(--barq)}
+#how{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:16px;line-height:1.45}#how li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}#how .star{width:22px;height:20px;margin-top:2px}#how b{display:block;font-size:17px}
+#home.new #hero{height:clamp(230px,34vh,330px)}
 #me{display:flex;align-items:center;gap:12px;background:var(--dk);padding:10px 14px}
 #me .star{width:34px;height:34px;flex:none}#me div{flex:1;line-height:1.35}
 </style>
@@ -57,12 +59,13 @@ button:active,.btn:active{transform:translateY(2px)}button:disabled{opacity:.45;
   <div id="hero">
     <img class="hd" src="a/logo-b.png" alt="ninja">
     <button id="snd" aria-label="الصوت"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="wav" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <div class="floor"></div><img class="bg" src="a/pstar.webp" alt=""><div id="stage"></div>
+    <div class="floor"></div><img class="bg" src="a/star.webp" alt=""><div id="stage"></div>
   </div>
-  <h1 id="ttl"><span class="strip" style="background:var(--gr)">تحدي الساعة 9</span></h1>
+  <h1 id="ttl"><span class="strip" >تحدي الساعة 9</span></h1>
   <div class="pad" style="padding-top:12px">
     <p id="msg">لحظة…</p>
     <div id="cd" hidden></div>
+    <ul id="how" hidden><li><i class="star" style="--c:var(--w)"></i><span><b>كل يوم مسابقة</b> الساعة 9 مساءً، ونعلن عن 5 فايزين في X يوميًا.</span></li><li><i class="star" style="--c:var(--pu)"></i><span><b>البنات ضد العيال</b> كل جواب صح يقرّب فريقك من السحب الأسبوعي.</span></li><li><i class="star" style="--c:var(--barq)"></i><span><b>نهاية كل أسبوع</b> نختار 10 من الفريق الفايز ونعطيهم أكواد.</span></li></ul>
     <div id="me" hidden><i class="star"></i><div><b id="meX" class="n"></b><br><span class="mut" id="meG"></span></div></div>
     <button id="go" class="push" hidden></button>
     <a class="btn" id="fx" target="_blank" rel="noopener" href="https://x.com/Ninjaappksa" hidden>تابع نينجا في X</a>
@@ -82,8 +85,8 @@ label{font-weight:900}
 .err{color:var(--red);min-height:1.5em;font-size:15px}
 #gs{display:grid;grid-template-columns:1fr;gap:10px;flex:1;grid-auto-rows:minmax(150px,1fr)}
 #gs button{background:var(--dk);color:var(--w);flex-direction:column;gap:8px;font-size:22px;padding:12px;box-shadow:inset 0 0 0 2px transparent;justify-content:space-around}
-#gs button[aria-pressed=true]{background:var(--c);color:var(--ob)}
-#gs .star{width:92px;height:92px}#gs button{font-size:40px;justify-content:center;gap:16px;line-height:1.3}#gs small{display:block;font-size:15px;font-weight:500;line-height:1.45;margin-top:6px;color:var(--mut);text-wrap:balance}#gs [aria-pressed=true] small{color:var(--ob)}#gs [aria-pressed=true] .star{background:var(--ob)}
+#gs button[aria-pressed=true]{background:var(--c);color:var(--on,var(--ob))}
+#gs .star{width:92px;height:92px}#gs button{font-size:40px;justify-content:center;gap:16px;line-height:1.3}#gs small{display:block;font-size:15px;font-weight:500;line-height:1.45;margin-top:6px;color:var(--mut);text-wrap:balance}#gs [aria-pressed=true] small{color:inherit}#gs [aria-pressed=true] .star{background:var(--on,var(--ob))}
 </style>
 <section class="scr" id="reg"><div class="pad">
   <div class="top"><h2>وش حسابك في X؟</h2><button class="line" data-home>رجوع</button></div>
@@ -95,7 +98,7 @@ label{font-weight:900}
 </div></section>
 <section class="scr" id="grp"><div class="pad">
   <div class="top"><h2>أي فريق؟</h2><button class="line" id="gBack">رجوع</button></div>
-  <p class="mut">فريقك ثابت معك كل الأيام. كل جواب صح منك نقطة لفريقك، وفايزين الأسبوع من الفريق المتصدر.</p>
+  <p class="mut">فريقك ثابت معك كل الأيام. كل جواب صح منك نقطة لفريقك، ونهاية الأسبوع نختار من الفريق الفايز ونعطيهم أكواد.</p>
   <div id="gs"></div>
   <button id="gOk" disabled>اختر فريق</button>
 </div></section>
@@ -104,13 +107,13 @@ label{font-weight:900}
 #rdy h2{font-size:34px;line-height:1.2}
 #rdy ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 #rdy li{background:var(--dk);padding:14px 16px;font-size:18px}#rdy li b{color:var(--barq)}
-#cnt{align-items:center;justify-content:center}#cnt .n{font-size:180px;line-height:1;color:var(--gold);animation:pop .3s ease-out}
+#cnt{align-items:center;justify-content:center}#cnt .n{font-size:180px;line-height:1;color:var(--barq);animation:pop .3s ease-out}
 @keyframes pop{from{transform:scale(1.5);opacity:.2}}
 #play{--c:var(--barq)}
 #bar{height:8px;background:var(--ln);direction:ltr}#bar i{display:block;height:100%;background:var(--c);width:100%}
 #qh{display:flex;justify-content:space-between;align-items:center;font-size:17px}
-#clk{font-size:28px;color:var(--gold)}
-#sec{background:var(--c);color:var(--ob);font-size:18px}
+#clk{font-size:28px;color:var(--barq)}
+#sec{background:var(--c);color:var(--on,var(--ob));font-size:18px}
 #q{font-size:clamp(25px,7.2vw,32px);line-height:1.4;margin:auto 0;text-wrap:balance}
 #as{display:grid;gap:10px}
 #as button{background:var(--w);justify-content:flex-start;text-align:start;min-height:62px;font-size:20px}
@@ -120,21 +123,21 @@ label{font-weight:900}
 #dots{display:flex;gap:6px}#dots i{width:22px;height:8px;background:var(--ln);transform:skewX(-20deg)}#dots .y{background:var(--ok)}#dots .x{background:var(--red)}#dots .c{background:var(--w)}
 </style>
 <section class="scr" id="rdy"><div class="pad">
-  <div class="top"><h2 id="rT">جاهز؟</h2><button class="line" data-home>رجوع</button></div>
+  <div class="top"><h2 id="rT">مستعد؟</h2><button class="line" data-home>رجوع</button></div>
   <ol><li><b>5 أسئلة</b>، ولكل سؤال 20 ثانية.</li><li><b>الصح أهم من السرعة.</b> إذا تعادلتوا، الأسرع يتقدم.</li><li><b>5 فايزين كل يوم</b> بالسحب، من أول 20 في الترتيب.</li><li id="rOnce"><b>محاولة وحدة في اليوم.</b> إذا طلعت، الوقت يكمل عليك.</li></ol>
   <button class="txt" id="rS" style="align-self:center">شروط السحب</button>
   <button id="start" class="push">ابدأ الحين</button>
 </div></section>
 <style>
-#terms h3{margin:6px 0 0;font-size:21px;color:var(--gold)}#terms ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
+#terms h3{margin:6px 0 0;font-size:21px;color:var(--barq)}#terms ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
 #terms li{background:var(--dk);border-radius:12px;padding:13px 14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
 #terms li::before{counter-increment:n;content:counter(n);background:var(--barq);color:var(--ob);font:700 18px/34px Pop,sans-serif;text-align:center;border-radius:10px;height:34px}
 #terms li b{display:block;font-size:18px;line-height:1.45}#terms li small{font-size:15px;color:var(--mut);display:block;line-height:1.5}#terms li a{color:var(--barq)}
-#win{display:grid;grid-template-columns:1fr 1fr;gap:10px}#win div{background:var(--gr);color:var(--ob);border-radius:14px;padding:12px 14px 14px;line-height:1.45;font-size:15px}#win .n{display:block;font-size:52px;line-height:1.1}#win b{font-size:18px;display:block}
+#win{display:grid;grid-template-columns:1fr 1fr;gap:10px}#win div{background:var(--barq);color:var(--ob);border-radius:14px;padding:12px 14px 14px;line-height:1.45;font-size:15px}#win .n{display:block;font-size:52px;line-height:1.1}#win b{font-size:18px;display:block}
 </style>
 <section class="scr" id="terms"><div class="pad">
   <div class="top"><h2>شروط التحدي</h2><button class="line" id="sB">رجوع</button></div>
-  <div id="win"><div><span class="n">5</span><b>فايزين كل يوم</b>سحب من أول 20 في ترتيب اليوم</div><div><span class="n">10</span><b>فايزين نهاية الأسبوع</b>سحب عشوائي من الفريق المتصدر</div></div>
+  <div id="win"><div><span class="n">5</span><b>فايزين كل يوم</b>سحب من أول 20 في ترتيب اليوم</div><div><span class="n">10</span><b>فايزين نهاية الأسبوع</b>نختارهم من الفريق الفايز، ونعطيهم أكواد</div></div>
   <h3>عشان تدخل السحب، لازم الأربعة كلها:</h3>
   <ol>
     <li><span><b>تابع نينجا في X</b><small>حسابنا <a class="n" href="https://x.com/Ninjaappksa" target="_blank" rel="noopener">@Ninjaappksa</a></small></span></li>
@@ -153,7 +156,7 @@ label{font-weight:900}
 </section>
 
 <style>
-#res .big{background:var(--gr);color:var(--ob);padding:22px 20px 24px;position:relative;overflow:hidden}
+#res .big{background:var(--barq);color:var(--ob);padding:22px 20px 24px;position:relative;overflow:hidden}
 #res .big .n{font-size:84px;line-height:1}#res .big h2{font-size:30px;line-height:1.25;position:relative}
 #res .big img{position:absolute;left:-26px;bottom:-30px;height:128px;opacity:.88;filter:brightness(0);animation:spin .7s ease-out}
 @keyframes spin{from{transform:rotate(-160deg) scale(.3)}}
@@ -162,10 +165,10 @@ label{font-weight:900}
 .tabs{display:flex;gap:6px}.tabs button{flex:1;min-height:48px;font-size:17px;padding:6px;background:var(--dk);color:var(--mut)}.tabs [aria-selected=true]{background:var(--barq);color:var(--ob)}
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 12px;background:var(--dk);margin-bottom:6px;font-size:16px}
 .row .h{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.row small{display:block;font-size:13px;color:var(--mut);font-family:Vz;font-weight:500}
-.row.a1{background:var(--gr);color:var(--ob);padding-block:18px;font-size:19px}.row.a1 small{color:var(--ob)}
+.row.a1{background:var(--barq);color:var(--ob);padding-block:18px;font-size:19px}.row.a1 small{color:var(--ob)}
 .row.mine{box-shadow:inset 0 0 0 2px var(--w)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs div{background:var(--dk);border-radius:14px;padding:18px 10px;text-align:center;color:var(--c)}.vs b{font-size:25px;display:block}.vs .n{display:block;font-size:64px;line-height:1.15}.vs small{font-size:15px;color:var(--mut)}.vs .up{background:var(--c);color:var(--ob)}.vs .up small{color:var(--ob)}
-.split{height:18px;border-radius:9px;overflow:hidden;background:var(--barq);margin-top:12px}.split i{display:block;height:100%;background:var(--gold);border-inline-end:4px solid var(--ob)}.lead{text-align:center;font-weight:900;font-size:20px;margin-top:14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs div{background:var(--dk);border-radius:14px;padding:18px 10px;text-align:center;color:var(--w);box-shadow:inset 0 5px var(--c)}.vs b{font-size:25px;display:block}.vs .n{display:block;font-size:64px;line-height:1.15}.vs small{font-size:15px;color:var(--mut)}.vs .up{background:var(--c);color:var(--on,var(--ob))}.vs .up small{color:inherit}
+.split{height:18px;border-radius:9px;overflow:hidden;background:var(--barq);margin-top:12px}.split i{display:block;height:100%;background:var(--pu);border-inline-end:4px solid var(--ob)}.lead{text-align:center;font-weight:900;font-size:20px;margin-top:14px}
 .emp{padding:44px 16px;text-align:center;background:var(--dk)}
 #team textarea,#team select{width:100%;background:var(--w);color:var(--ob);border:0;font:500 16px Vz,sans-serif;padding:12px;min-height:48px}
 #team h3{margin:0 0 6px;font-size:21px}#team section{background:var(--dk);padding:16px;display:grid;gap:10px}#team section button{font-size:17px;min-height:48px}
@@ -173,7 +176,7 @@ label{font-weight:900}
 #qa div{border-top:1px solid var(--ln);padding:10px 0}#qa b{color:var(--ok)}
 #cd div,#me,.two div,#cbox,.row,.emp,.inp,#rdy li,#team section,#team textarea,#team select{border-radius:12px}
 </style>
-<section class="scr" id="res"><div class="big"><span class="n" id="rs"></span><h2 id="rl"></h2><img src="a/pstar.webp" alt=""></div>
+<section class="scr" id="res"><div class="big"><span class="n" id="rs"></span><h2 id="rl"></h2><img src="a/star.webp" alt=""></div>
   <div class="pad"><div class="two"><div>وقتك<span class="n" id="rm" style="direction:rtl"></span></div><div>ترتيبك اليوم<span class="n" id="rr"></span></div></div>
   <p id="rn"></p>
   <div class="push" style="display:grid;gap:10px"><button id="cp" hidden>انسخ نتيجتك</button><a class="btn line" id="tw" target="_blank" rel="noopener">افتح منشن المسابقة</a><button id="again" hidden>العب مرة ثانية</button><button class="line" id="rb">شوف الترتيب</button><button class="txt" data-home style="justify-self:center">الرئيسية</button></div></div>

@@ -1,8 +1,8 @@
 /* تحدي الساعة 9: واجهة اللاعب. الأسئلة والوقت نسخة تجربة تشتغل كلها في الجهاز. الأسئلة هنا تجريبية، مو أسئلة المسابقة */
 {
 const ACCOUNT='Ninjaappksa',TAG='#نينجا_عند_الباب',LIMIT=20000;
-const G={g:{n:'البقالة',c:'var(--g)'},b:{n:'البيوتي',c:'var(--b)'},f:{n:'المطاعم',c:'var(--f)'},p:{n:'الصيدلية',c:'var(--p)'}};
-const T={w:{n:'البنات',t:'يخلصونها وهم يسولفون',c:'var(--gold)'},m:{n:'العيال',t:'يقولون سهلة قبل لا تبدأ',c:'var(--barq)'}};
+const G={g:{n:'البقالة',c:'var(--g)'},b:{n:'البيوتي',c:'var(--b)',on:'#fff'},f:{n:'المطاعم',c:'var(--f)'},p:{n:'الصيدلية',c:'var(--p)'}};
+const T={w:{n:'البنات',t:'يخلصونها وهم يسولفون',c:'var(--pu);--on:#fff'},m:{n:'العيال',t:'يقولون سهلة قبل لا تبدأ',c:'var(--barq)'}};
 const PR=[['g','علبة زرقاء، تفتحها وتفور. وش هي؟','بيبسي','لبن','شاي','موية'],['b','وش اللي يلوّن الشفايف؟','روج','ماسكرا','آيلاينر','بلشر'],['f','أصابع ذهبية مقرمشة تغمسها في الكاتشب. وش هي؟','بطاطس مقلية','ورق عنب','سوشي','فتوش'],['p','ما فيه موية وصابون. وش تنظف فيه يدينك؟','معقم يدين','واقي شمس','مرطب شفايف','معجون أسنان'],['g','تعصرها على السمك وتغمض عيونك من الحموضة. وش هي؟','ليمونة','تفاحة','موزة','تمرة']];
 const AR={"08": 0.765, "11": 0.735, "12": 0.36, "13": 0.6, "14": 0.875, "22": 0.42, "28": 1.394, "29": 0.92, "30": 0.775, "32": 0.425, "34": 0.99, "35": 0.935, "36": 0.99, "37": 0.58, "38": 0.5, "41": 0.99, "42": 0.4, "43": 0.39, "mac": 1.133, "04": 0.793};
 const SETS=[
@@ -44,11 +44,11 @@ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{go('home');lo
 
 function home(){
   const s=S0;if(!s)return;const d=s.done,op=s.open&&!d,n=s.next;
-  $('me').hidden=!s.me;if(s.me){$('me').style.setProperty('--c',T[s.me.team].c);$('meX').textContent='@'+s.me.x;$('meG').textContent='فريق '+T[s.me.team].n}
-  $('go').hidden=false;
+  $('me').hidden=!s.me;if(s.me){$('me').style.setProperty('--c',s.me.team==='w'?'var(--pu)':'var(--barq)');$('meX').textContent='@'+s.me.x;$('meG').textContent='فريق '+T[s.me.team].n}
+  $('how').hidden=!!s.me||!op&&!n;$('home').classList.toggle('new',!$('how').hidden);$('go').hidden=false;
   if(s.paused){$('msg').textContent='التحدي موقف شوي، ونرجع قريب.';$('go').hidden=true}
-  else if(op){$('msg').textContent='5 أسئلة سريعة. الأصح والأسرع يتقدم في الترتيب.';$('go').textContent=s.going?'كمّل التحدي':'ادخل التحدي'}
-  else if(n){$('msg').textContent=d?`جاوبت ${d.c} من 5 اليوم. التحدي الجاي بعد:`:!s.me||s.idx<1?'كل يوم الساعة 9 مساءً، 5 أسئلة سريعة. الأصح والأسرع يدخل فرصة السحب والفوز.':s.yest!==null?`جاوبت ${s.yest} من 5 أمس. إذا ما نزّلت نتيجتك في المنشن، معك لين يبدأ التحدي الجاي:`:'فاتك تحدي أمس، والجاي لك. يفتح بعد:';if(d)$('go').textContent='شوف نتيجتك';else if(s.yestDone)$('go').textContent='نزّل نتيجة أمس';else if(s.me)$('go').hidden=true;else $('go').textContent='سجّل من الحين'}
+  else if(op){$('msg').textContent='الأصح والأسرع يتقدم في الترتيب.';$('go').textContent=s.going?'كمّل التحدي':'ادخل التحدي'}
+  else if(n){$('msg').textContent=d?`جاوبت ${d.c} من 5 اليوم. التحدي الجاي بعد:`:!s.me||s.idx<1?'التحدي الجاي يبدأ بعد:':s.yest!==null?`جاوبت ${s.yest} من 5 أمس. إذا ما نزّلت نتيجتك في المنشن، معك لين يبدأ التحدي الجاي:`:'فاتك تحدي أمس، والجاي لك. يفتح بعد:';if(d)$('go').textContent='شوف نتيجتك';else if(s.yestDone)$('go').textContent='نزّل نتيجة أمس';else if(s.me)$('go').hidden=true;else $('go').textContent='سجّل من الحين'}
   else{const c=s.played;$('msg').textContent=(d?`جاوبت ${d.c} من 5. `:'خلص التحدي! ')+'تبي تعيدها بأسئلة ثانية؟ افتح نتيجتك.';$('go').hidden=!d;if(d)$('go').textContent='شوف نتيجتك'}
   $('fx').hidden=op||!!n||s.paused||!!d;$('try').hidden=!n&&!op;$('cd').hidden=op||!n||s.paused;tick()}
 let was=0;
@@ -73,7 +73,7 @@ $('gOk').onclick=async()=>{if(!ng)return;$('gOk').disabled=true;try{const r=awai
 
 /* اللعب */
 function ready(m){mode=m;if(m==='real'&&S0.going)return play();
-  $('rT').textContent=m==='real'?'جاهز؟':'تدريب سريع';$('rOnce').innerHTML=m==='real'?'<b>إذا طلعت، الوقت يكمل عليك.</b> وفي التجربة تقدر تعيدها.':'<b>هذي تجربة.</b> ما تنحسب في الترتيب.';go('rdy')}
+  $('rT').textContent=m==='real'?'مستعد؟':'تدريب سريع';$('rOnce').innerHTML=m==='real'?'<b>إذا طلعت، الوقت يكمل عليك.</b> وفي التجربة تقدر تعيدها.':'<b>هذي تجربة.</b> ما تنحسب في الترتيب.';go('rdy')}
 $('start').onclick=()=>{beep(500);go('cnt');let n=3;const el=()=>{$('cnt').innerHTML=`<span class="n">${n}</span>`;beep(440)};el();const t=setInterval(()=>{if(--n)el();else{clearInterval(t);beep(880,.2);play()}},750)};
 const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -85,7 +85,7 @@ async function ask(){let q;
   if(mode==='try'){const[s,t,...o]=PR[run.i];q={i:run.i,n:PR.length,s,q:t,opts:mix(o),ans:o[0],spent:run.ms,elapsed:0,marks:run.marks}}
   else try{q=await keep('next',{})}catch(e){await load().catch(()=>{});if(S0?.done)return result(S0.done);return go('home')}
   run.q=q;run.at=performance.now()-q.elapsed;lock=false;if(!$('play').classList.contains('on'))go('play');
-  $('play').style.setProperty('--c',G[q.s].c);$('sec').textContent=G[q.s].n;$('q').textContent=q.q;$('fb').textContent='';
+  $('play').style.setProperty('--c',G[q.s].c);$('play').style.setProperty('--on',G[q.s].on||'var(--ob)');$('sec').textContent=G[q.s].n;$('q').textContent=q.q;$('fb').textContent='';
   $('dots').innerHTML=Array.from({length:q.n},(_,k)=>`<i class="${k<q.i?(q.marks[k]?'y':'x'):k===q.i?'c':''}"></i>`).join('');
   $('as').innerHTML=q.opts.map(v=>`<button>${esc(v)}</button>`).join('');loop()}
 function loop(){if(lock||!$('play').classList.contains('on'))return;const e=Math.max(0,performance.now()-run.at);
@@ -118,7 +118,7 @@ function draw(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttrib
   if(tab==='day'){$('bn').textContent=!B.day.length?'':B.open?'في التجربة تطلع نتيجتك أنت بس. في المسابقة تشوف الكل.':B.dayWin.length?'الفايزين بالسحب: '+nm(B.dayWin):`أول ${B.top} دخلوا السحب، والفايزين نعلنهم في X.`;
     $('rows').innerHTML=B.day.length?B.day.map(p=>row(p,{win:'، فايز',old:'، فاز قبل',in:'، في السحب',staff:'، من فريق نينجا'}[p.tag]||'')).join(''):emp(B.open?'ما أحد جاوب للحين. كن أول واحد!':'الترتيب يبدأ مع أول تحدي الساعة 9 مساءً.')}
   if(tab==='week'){$('bn').textContent=B.weekWin.length?'فايزين الأسبوع: '+nm(B.weekWin):'مجموع إجاباتك الصح ووقتك من أول الأسبوع.';$('rows').innerHTML=B.week.length?B.week.map(p=>row(p,'، لعب '+(p.n===1?'يوم':p.n===2?'يومين':p.n+' أيام'))).join(''):emp('أول نتيجة تفتح ترتيب الأسبوع.')}
-  if(tab==='grp'){const[a,b]=B.teams,t=a.c+b.c,d=a.c-b.c,p=t?Math.min(88,Math.max(12,a.c/t*100)):50,up=d>=0?a:b;$('bn').textContent='كل جواب صح بنقطة لفريقك. فايزين الأسبوع نسحبهم من الفريق المتصدر.';
+  if(tab==='grp'){const[a,b]=B.teams,t=a.c+b.c,d=a.c-b.c,p=t?Math.min(88,Math.max(12,a.c/t*100)):50,up=d>=0?a:b;$('bn').textContent='كل جواب صح بنقطة لفريقك. نهاية الأسبوع نختار 10 من الفريق الفايز ونعطيهم أكواد.';
     $('rows').innerHTML=`<div class="vs">${[a,b].map(x=>`<div class="${d&&x===up?'up':''}" style="--c:${T[x.t].c}"><b>${T[x.t].n}</b><span class="n">${x.c}</span><small>${few(x.c,'نقطة','نقاط')} من ${pl(x.n)}</small></div>`).join('')}</div><div class="split"><i style="width:${p}%"></i></div><p class="lead">${!t?'أول جواب صح يفتح النتيجة':d?`${T[up.t].n} متقدمين بـ ${pt(Math.abs(d))}`:'تعادل! النقطة الجاية تفرق'}</p>`}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('home').classList.contains('on'))load().then(home).catch(()=>{})});
