@@ -25,17 +25,25 @@ class Err extends Error{constructor(c,s){super(c);this.code=c;this.status=s}}
 const TQ=[[["g", "صفراء ومنحنية، تقشرها بيدك وتاكلها. وش هي؟", "موزة", "تفاحة", "عنب", "رمان"], ["f", "ملفوفة في ورق، وحشوتها فلافل وطحينة. وش هي؟", "ساندويتش فلافل", "باستا", "ستيك", "رامن"], ["b", "وش الشي اللي تحطينه على أظافرك ويعطيها لون؟", "مناكير", "عطر", "تونر", "بودرة"], ["p", "شفايفك ناشفة من البرد. وش تحط عليها؟", "مرطب شفايف", "قطن", "شاش", "معجون أسنان"], ["g", "بيضاء بقشرة، تسلقها أو تقليها للفطور. وش هي؟", "بيضة", "خيارة", "جزرة", "بطاطس"]], [["f", "مكرونة طويلة تلفها بالشوكة، وصلصتها حمراء. وش هي؟", "سباغيتي", "كبسة", "تبولة", "حمص"], ["g", "خضراء من برا، حمراء من داخل، وما يكمل الصيف بدونها. وش هي؟", "بطيخة", "ليمونة", "فراولة", "ملفوف"], ["p", "يدينك توسخت برا البيت وما فيه مغسلة. وش يمسحها؟", "مناديل مبللة", "ضمادة", "قطرة عين", "مشط"], ["b", "رشّتين منه على الرقبة وريحتك تسبقك. وش هو؟", "عطر", "روج", "كحل", "سيروم"], ["f", "بطاطس مهروسة، ستيك ولا كيكة… أي وحدة تنطلب آخر شي؟", "كيكة", "ستيك", "بطاطس مهروسة", "شوربة"]]];
 const db=()=>ls.get('trial',{me:null,set:0,i:0,c:0,ms:0,marks:[],done:null,opts:null,at:0}),put=d=>ls.set('trial',d);
 let mem=null;
+/* الترتيب المشترك */
+const API='https://script.google.com/macros/s/AKfycbzRx_xltNLNiLQ7ixHRIPTOPrX9Bxbp0DuqhJBxVUnJcECsbk8jx-7Mj4nyQqWoybMr/exec',DEV=ls.get('dev',null)||(v=>(ls.set('dev',v),v))([...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join(''));
+async function live(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,id:DEV}),signal:AbortSignal.timeout(15000)}),d=await r.json();if(d.err)throw new Err(d.err,d.err==='bad'?400:503);return d}
+/* التتبع: نوع الجهاز، ومرات الفتح واللعب */
+const KIND=/iPhone|iPod/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(navigator.userAgent)?'Android':'Computer';
+const track=e=>{const m=(mem||db()).me||{};live({a:'track',e,dev:KIND,x:m.x,team:m.team}).catch(()=>{})};
+let sending=false;
+async function push(){if(sending)return;sending=true;try{for(let o,k=0;(o=ls.get('out',null))&&k<8;)try{const b=await live({a:'score',...o});if(JSON.stringify(ls.get('out',null))===JSON.stringify(o))ls.set('out',null);seen(b)}catch(e){if(e.status===400){ls.set('out',null);break}await wait(1500*++k)}}finally{sending=false}}
+function seen(b){B=b;const m=b.day.find(p=>p.me);if(m&&$('res').classList.contains('on')&&last&&!last.trial)$('rr').textContent='#'+m.r;if($('board').classList.contains('on'))draw()}
 async function call(path,body){
   const d=mem||(mem=db()),set=TQ[d.set%TQ.length],save=()=>put(d);
   if(path==='state')return{now:Date.now(),open:true,next:null,paused:false,test:true,idx:d.set,me:d.me,admin:true,going:!d.done&&(d.i>0||!!d.opts),yest:null,played:d.done?1:0,post:'',done:d.done||undefined};
   if(path==='register'){d.me={x:body.x,team:body.team};save();return{me:d.me}}
-  if(path==='next'){if(d.done)throw new Err('done',409);const q=set[d.i];if(!d.opts){d.opts=mix(q.slice(2));d.at=Date.now();save()}
+  if(path==='next'){if(d.done)throw new Err('done',409);const q=set[d.i];if(!d.opts){d.opts=mix(q.slice(2));d.at=Date.now();save();if(!d.i)track('start')}
     return{i:d.i,n:set.length,s:q[0],q:q[1],opts:d.opts,spent:d.ms,elapsed:Math.max(0,Date.now()-d.at),marks:d.marks}}
   if(path==='answer'){const q=set[d.i],took=Math.max(1,Date.now()-d.at),late=took>LIMIT+1500,ok=!late&&body.pick!==null&&d.opts[body.pick]===q[2];
-    d.ms+=Math.min(LIMIT,took);d.c+=ok?1:0;d.marks.push(ok);d.i++;d.opts=null;const end=d.i>=set.length;if(end)d.done={c:d.c,ms:d.ms,rank:null,won:false,live:true};save();return{ok,late,spent:d.ms,end,done:d.done}}
+    d.ms+=Math.min(LIMIT,took);d.c+=ok?1:0;d.marks.push(ok);d.i++;d.opts=null;const end=d.i>=set.length;ls.set('out',{x:d.me.x,team:d.me.team,c:d.c,ms:Math.round(d.ms),n:d.i,k:d.set});push();if(end){track('end');d.done={c:d.c,ms:d.ms,rank:null,won:false,live:true}}save();return{ok,late,spent:d.ms,end,done:d.done}}
   if(path==='admin/again'){mem={...d,set:d.set+1,i:0,c:0,ms:0,marks:[],done:null,opts:null,at:0};put(mem);return{ok:1}}
-  if(path==='board'){const p=d.done?[{r:1,x:d.me.x,team:d.me.team,c:d.done.c,ms:d.done.ms,n:1,me:true}]:[],t=k=>({t:k,c:d.done&&d.me.team===k?d.done.c:0,n:d.done&&d.me.team===k?1:0});
-    return{open:true,has:true,today:true,top:20,day:p,week:p,teams:[t('w'),t('m')],dayWin:[],weekWin:[]}}
+  if(path==='board'){push();return live({a:'board'})}
   throw new Err('net',404)}
 const off=v=>$('off').hidden=!v;
 async function load(){const t=Date.now(),s=await call('state');skew=s.now-(t+Date.now())/2;S0=s;off(false);return s}
@@ -73,7 +81,7 @@ $('gOk').onclick=async()=>{if(!ng)return;$('gOk').disabled=true;try{const r=awai
 
 /* اللعب */
 function ready(m){mode=m;if(m==='real'&&S0.going)return play();
-  $('rT').textContent=m==='real'?'مستعد؟':'تدريب سريع';$('rOnce').innerHTML=m==='real'?'<b>إذا طلعت، الوقت يكمل عليك.</b> وفي التجربة تقدر تعيدها.':'<b>هذي تجربة.</b> ما تنحسب في الترتيب.';go('rdy')}
+  $('rT').textContent=m==='real'?'مستعد؟':'تدريب سريع';$('rOnce').innerHTML=m==='real'?'<b>إذا طلعت، الوقت يكمل عليك.</b> وفي التجربة تقدر تعيدها.':'<b>هذا تدريب.</b> ما ينحسب في الترتيب.';go('rdy')}
 $('start').onclick=()=>{beep(500);go('cnt');let n=3;const el=()=>{$('cnt').innerHTML=`<span class="n">${n}</span>`;beep(440)};el();const t=setInterval(()=>{if(--n)el();else{clearInterval(t);beep(880,.2);play()}},750)};
 const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -102,7 +110,7 @@ async function answer(k){
 /* النتيجة */
 function result(d){last=d;$('rs').textContent=d.c+'/5';$('rl').textContent=['الجاية تعوضها','بداية، والجاي أقوى','مو بطال، والجاية أحسن','قريب، قريب مرة','باقي لك وحدة بس','كلها صح! بطل'][d.c];
   $('rm').textContent=sec(d.ms)+' ث';$('rr').textContent=d.rank?'#'+d.rank:'—';$('cp').hidden=$('tw').hidden=true;$('rb').hidden=!!d.trial;$('again').hidden=!!d.trial;go('res');if(d.c>3)[523,659,784,1047].forEach((f,k)=>beep(f,.16,'square',k*.1));
-  if(d.trial){$('rn').textContent='هذي تجربة وما انحسبت. التحدي الفعلي كل يوم الساعة 9 مساءً.';return}
+  if(d.trial){$('rn').textContent='هذا تدريب وما انحسب. التحدي الفعلي كل يوم الساعة 9 مساءً.';return}
   $('rn').textContent='هذي نسخة تجربة. في المسابقة الفعلية بتنزّل نتيجتك من هنا في منشن المسابقة وتدخل السحب.'}
 $('rb').onclick=()=>go('board');
 $('again').onclick=async()=>{$('again').disabled=true;try{await call('admin/again',{});await load();ready('real')}catch{off(true)}$('again').disabled=false};
@@ -110,18 +118,18 @@ async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.wri
 
 /* الترتيب */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw()}};
-async function board(){draw();try{B=await call('board');off(false)}catch{off(true)}if($('board').classList.contains('on'))draw()}
-setInterval(()=>{if($('board').classList.contains('on')&&!document.hidden)board()},8000);
+let asking=false;async function board(){draw();if(asking)return;asking=true;try{B=await call('board');off(false)}catch{off(true)}asking=false;if($('board').classList.contains('on'))draw()}
+setInterval(()=>{if($('board').classList.contains('on')&&!document.hidden)board()},3000);
 function draw(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));const emp=t=>`<p class="emp">${t}</p>`,nm=a=>a.map(x=>'@'+x).join('، ');
   if(!B){$('bn').textContent='';$('rows').innerHTML=emp('نجيب الترتيب…');return}document.querySelector('[data-t=day]').textContent=B.today||!B.has?'اليوم':'آخر تحدي';
   const row=(p,s)=>`<div class="row ${p.r===1?'a1':''} ${p.me?'mine':''}"><span class="n">${p.r}</span><span class="h"><span class="n">@${esc(p.x)}</span><small>${T[p.team].n}${s}</small></span><span class="n">${p.c}/${5*p.n}</span><span class="n" style="direction:rtl">${sec(p.ms)} ث</span></div>`;
-  if(tab==='day'){$('bn').textContent=!B.day.length?'':B.open?'في التجربة تطلع نتيجتك أنت بس. في المسابقة تشوف الكل.':B.dayWin.length?'الفايزين بالسحب: '+nm(B.dayWin):`أول ${B.top} دخلوا السحب، والفايزين نعلنهم في X.`;
+  if(tab==='day'){$('bn').textContent=!B.day.length?'':B.open?'مباشر: يتحدث لحاله مع كل جواب.':B.dayWin.length?'الفايزين بالسحب: '+nm(B.dayWin):`أول ${B.top} دخلوا السحب، والفايزين نعلنهم في X.`;
     $('rows').innerHTML=B.day.length?B.day.map(p=>row(p,{win:'، فايز',old:'، فاز قبل',in:'، في السحب',staff:'، من فريق نينجا'}[p.tag]||'')).join(''):emp(B.open?'ما أحد جاوب للحين. كن أول واحد!':'الترتيب يبدأ مع أول تحدي الساعة 9 مساءً.')}
-  if(tab==='week'){$('bn').textContent=B.weekWin.length?'فايزين الأسبوع: '+nm(B.weekWin):'مجموع إجاباتك الصح ووقتك من أول الأسبوع.';$('rows').innerHTML=B.week.length?B.week.map(p=>row(p,'، لعب '+(p.n===1?'يوم':p.n===2?'يومين':p.n+' أيام'))).join(''):emp('أول نتيجة تفتح ترتيب الأسبوع.')}
-  if(tab==='grp'){const[a,b]=B.teams,t=a.c+b.c,d=a.c-b.c,p=t?Math.min(88,Math.max(12,a.c/t*100)):50,up=d>=0?a:b;$('bn').textContent='كل جواب صح بنقطة لفريقك. نهاية الأسبوع نختار 10 من الفريق الفايز ونعطيهم أكواد.';
-    $('rows').innerHTML=`<div class="vs">${[a,b].map(x=>`<div class="${d&&x===up?'up':''}" style="--c:${T[x.t].c}"><b>${T[x.t].n}</b><span class="n">${x.c}</span><small>${few(x.c,'نقطة','نقاط')} من ${pl(x.n)}</small></div>`).join('')}</div><div class="split"><i style="width:${p}%"></i></div><p class="lead">${!t?'أول جواب صح يفتح النتيجة':d?`${T[up.t].n} متقدمين بـ ${pt(Math.abs(d))}`:'تعادل! النقطة الجاية تفرق'}</p>`}}
+  if(tab==='grp'){const[a,b]=B.teams,t=a.c+b.c,d=a.c-b.c,p=t?Math.min(88,Math.max(12,a.c/t*100)):50,up=d>=0?a:b;$('bn').textContent=B.weekWin.length?'فايزين الأسبوع: '+nm(B.weekWin):'النقاط محسوبة من أول يوم في المسابقة. كل جواب صح نقطة لفريقك، و10 من الفريق الفايز لهم أكواد.';
+    $('rows').innerHTML=`<div class="vs">${[a,b].map(x=>`<div class="${d&&x===up?'up':''}" style="--c:${T[x.t].c}"><b>${T[x.t].n}</b><span class="n">${x.c}</span><small>${few(x.c,'نقطة','نقاط')} من ${pl(x.n)}</small></div>`).join('')}</div><div class="split"><i style="width:${p}%"></i></div><p class="lead">${!t?'أول جواب صح يفتح النتيجة':d?`${T[up.t].n} متقدمين بـ ${pt(Math.abs(d))}`:'تعادل! النقطة الجاية تفرق'}</p>`+(B.week.length?`<h3 class="allp">كل اللاعبين من الفريقين</h3>`+B.week.map(p=>row(p,'، لعب '+(p.n===1?'يوم':p.n===2?'يومين':p.n+' '+few(p.n,'يوم','أيام'))).replace(' a1',' ').replace('class="row','style="--t:'+T[p.team].c+'" class="row tm')).join(''):'')}}
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('home').classList.contains('on'))load().then(home).catch(()=>{})});
 drawSnd();scene(0);
+track('open');
 (async()=>{for(let k=0;;k++)try{await load();break}catch{off(true);await wait(Math.min(5000,800*(k+1)))}scene(S0.idx);home();if(S0.going&&S0.open){mode='real';play()}})();
 }

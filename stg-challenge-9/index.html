@@ -83,6 +83,7 @@ label{font-weight:900}
 .inp input{border:0;background:none;color:inherit;font:700 20px Pop,Vz,sans-serif;padding:16px 8px;width:100%;outline:0}
 .inp:focus-within{outline:3px solid var(--barq);outline-offset:2px}
 .err{color:var(--red);min-height:1.5em;font-size:15px}
+.imp{background:var(--dk);border-right:4px solid var(--barq);padding:14px 16px;font-size:18px;line-height:1.6}.imp b{color:var(--barq)}
 #gs{display:grid;grid-template-columns:1fr;gap:10px;flex:1;grid-auto-rows:minmax(150px,1fr)}
 #gs button{background:var(--dk);color:var(--w);flex-direction:column;gap:8px;font-size:22px;padding:12px;box-shadow:inset 0 0 0 2px transparent;justify-content:space-around}
 #gs button[aria-pressed=true]{background:var(--c);color:var(--on,var(--ob))}
@@ -90,8 +91,9 @@ label{font-weight:900}
 </style>
 <section class="scr" id="reg"><div class="pad">
   <div class="top"><h2>وش حسابك في X؟</h2><button class="line" data-home>رجوع</button></div>
-  <p class="mut">في التجربة ما يوصلنا حسابك، يبقى في جهازك بس.</p>
-  <label for="hx">اسم المستخدم</label>
+  <p class="imp"><b>مهم:</b> اكتب نفس اليوزر الموجود في حسابك في X، مو لقب. إذا ما كان مطابق، ما نقدر نتواصل معك ونسلمك الجائزة لو فزت.</p>
+  <p class="mut">حسابك ونتيجتك يطلعون في الترتيب قدام الكل. ونسجل نوع جهازك ومرات لعبك عشان نحسن اللعبة.</p>
+  <label for="hx">اليوزر حقك في X</label>
   <div class="inp"><span class="n">@</span><input id="hx" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="username" inputmode="text"></div>
   <p class="err" id="hErr" role="alert"></p>
   <button id="hOk" class="push">اختر فريقك</button>
@@ -166,6 +168,7 @@ label{font-weight:900}
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 12px;background:var(--dk);margin-bottom:6px;font-size:16px}
 .row .h{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}.row small{display:block;font-size:13px;color:var(--mut);font-family:Vz;font-weight:500}
 .row.a1{background:var(--barq);color:var(--ob);padding-block:18px;font-size:19px}.row.a1 small{color:var(--ob)}
+.row.tm{border-inline-start:6px solid var(--t)}.allp{font-size:20px;margin:22px 0 10px}
 .row.mine{box-shadow:inset 0 0 0 2px var(--w)}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs div{background:var(--dk);border-radius:14px;padding:18px 10px;text-align:center;color:var(--w);box-shadow:inset 0 5px var(--c)}.vs b{font-size:25px;display:block}.vs .n{display:block;font-size:64px;line-height:1.15}.vs small{font-size:15px;color:var(--mut)}.vs .up{background:var(--c);color:var(--on,var(--ob))}.vs .up small{color:inherit}
 .split{height:18px;border-radius:9px;overflow:hidden;background:var(--barq);margin-top:12px}.split i{display:block;height:100%;background:var(--pu);border-inline-end:4px solid var(--ob)}.lead{text-align:center;font-weight:900;font-size:20px;margin-top:14px}
@@ -183,13 +186,13 @@ label{font-weight:900}
 </section>
 <section class="scr" id="board"><div class="pad">
   <div class="top"><h2>الترتيب</h2><button class="line" data-home>الرئيسية</button></div>
-  <div class="tabs" role="tablist"><button role="tab" data-t="day">اليوم</button><button role="tab" data-t="week">الأسبوع</button><button role="tab" data-t="grp">الفريقين</button></div>
+  <div class="tabs" role="tablist"><button role="tab" data-t="day">اليوم</button><button role="tab" data-t="grp">الفريقين</button></div>
   <p class="mut" id="bn"></p><div id="rows"></div>
 </div></section>
 </div>
 
 <div id="off" role="status" hidden>ما فيه اتصال. نحاول مرة ثانية…</div>
 <style>#off{position:fixed;inset:auto 16px 16px;background:var(--red);color:var(--ob);padding:12px 16px;border-radius:12px;text-align:center;font-weight:900;z-index:99}</style>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
