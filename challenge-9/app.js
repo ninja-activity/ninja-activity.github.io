@@ -108,13 +108,12 @@ async function answer(k){
 
 /* النتيجة */
 function result(d){last=d;$('rs').textContent=d.c+'/5';$('rl').textContent=['بكرة تعوضها','بداية، والجاي أقوى','مو بطال، بكرة أحسن','قريب، قريب مرة','باقي لك وحدة بس','كلها صح! بطل'][d.c];
-  $('rm').textContent=sec(d.ms)+' ث';$('rr').textContent=d.rank?'#'+d.rank:'—';$('cp').hidden=$('tw').hidden=$('rb').hidden=!!d.trial;$('again').hidden=!(S0.admin&&S0.test&&!d.trial);go('res');if(d.c>3)[523,659,784,1047].forEach((f,k)=>beep(f,.16,'square',k*.1));
+  $('rm').textContent=sec(d.ms)+' ث';$('rr').textContent=d.rank?'#'+d.rank:'—';$('cp').hidden=$('tw').hidden=$('rb').hidden=!!d.trial;go('res');if(d.c>3)[523,659,784,1047].forEach((f,k)=>beep(f,.16,'square',k*.1));
   if(d.trial){$('rn').textContent='هذا تدريب وما انحسب. التحدي الفعلي كل يوم الساعة 9 مساءً.';return}
   const by='. معك لين 8:59 مساءً';$('rn').textContent=d.won?'مبروك فوزك السابق معنا! نتيجتك محسوبة لفريقك، والسحب للي ما فازوا قبل.':`باقي خطوة عشان تدخل السحب: انسخ نتيجتك ونزّلها في منشن المسابقة من حسابك @${S0.me.x}${by}.`;
   const t=`جاوبت ${d.c} من 5 في ${sec(d.ms)} ثانية ⚡\nفريقي: ${T[S0.me.team].n}\n@${ACCOUNT} ${TAG}`,id=S0.post.match(/status\/(\d+)$/)?.[1];
   $('cp').onclick=()=>copy(t,$('cp'));$('tw').textContent=id?'نزّلها في المنشن':'افتح منشن المسابقة';$('tw').href=id?`https://x.com/intent/post?in_reply_to=${id}&text=${encodeURIComponent(t)}`:'https://x.com/'+ACCOUNT}
 $('rb').onclick=()=>go('board');
-$('again').onclick=async()=>{$('again').disabled=true;try{await call('admin/again',{});$('hx').value=S0.me.x;await load();go('reg')}catch{off(true)}$('again').disabled=false};
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='انتسخ'}catch{b.textContent='ما انتسخ، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1600)}
 
 /* الترتيب */
