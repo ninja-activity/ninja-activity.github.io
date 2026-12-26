@@ -22,7 +22,7 @@ const drawSnd=()=>{$('wav').style.display=mute?'none':'';$('snd').setAttribute('
 $('snd').onclick=()=>{mute=!mute;ls.set('mute',mute);drawSnd();beep(700)};
 class Err extends Error{constructor(c,s){super(c);this.code=c;this.status=s}}
 /* الأسئلة والتصحيح والوقت عند السكربت، والصفحة تعرض بس */
-const API='https://script.google.com/macros/s/AKfycbysU-dDOR4sn5V0NZqA9mjHYFz_3FtDcb5e5NqT7InM0qpa6Kn8MiY_RvEpwTSIZPA/exec',START='2026-12-27',DAYS=7,T0=Date.parse(START+'T00:00:00Z')+648e5,DY=864e5;
+const API='https://script.google.com/macros/s/AKfycbysU-dDOR4sn5V0NZqA9mjHYFz_3FtDcb5e5NqT7InM0qpa6Kn8MiY_RvEpwTSIZPA/exec',START='2026-12-26',DAYS=7,T0=Date.parse(START+'T00:00:00Z')+648e5,DY=864e5;
 const DEV=(v=>/^d[a-f0-9]{24}$/.test(v)?v:(v='d'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join(''),ls.set('dev',v),v))(ls.get('dev','')),UA=navigator.userAgent;
 const KIND=/iPhone|iPod/.test(UA)?'iPhone':/iPad/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(UA)?'Android':'Computer';
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
