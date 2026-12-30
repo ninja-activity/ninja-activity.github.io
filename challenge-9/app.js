@@ -1,6 +1,6 @@
 /* تحدي الساعة 9: واجهة اللاعب. الأسئلة والوقت والنتائج تجي من السيرفر، وما فيه أجوبة هنا */
 {
-const ACCOUNT='Ninjaappksa',TAG='#نينجا_عند_الباب',LIMIT=20000;
+const ACCOUNT='Ninjaappksa',LIMIT=20000;
 const G={g:{n:'البقالة',c:'var(--g)'},b:{n:'البيوتي',c:'var(--b)',on:'#fff'},f:{n:'المطاعم',c:'var(--f)'},p:{n:'الصيدلية',c:'var(--p)'}};
 const T={w:{n:'البنات',t:'يخلصونها وهم يسولفون',c:'var(--pu);--on:#fff'},m:{n:'العيال',t:'يقولون سهلة قبل لا تبدأ',c:'var(--barq)'}};
 const PR=[['g','علبة زرقاء، تفتحها وتفور. وش هي؟','بيبسي','لبن','شاي','موية'],['b','وش اللي يلوّن الشفايف؟','روج','ماسكرا','آيلاينر','بلشر'],['f','أصابع ذهبية مقرمشة تغمسها في الكاتشب. وش هي؟','بطاطس مقلية','ورق عنب','سوشي','فتوش'],['p','ما فيه موية وصابون. وش تنظف فيه يدينك؟','معقم يدين','واقي شمس','مرطب شفايف','معجون أسنان'],['g','تعصرها على السمك وتغمض عيونك من الحموضة. وش هي؟','ليمونة','تفاحة','موزة','تمرة']];
@@ -28,6 +28,7 @@ const KIND=/iPhone|iPod/.test(UA)?'iPhone':/iPad/.test(UA)||/Macintosh/.test(UA)
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 async function net(o){let d;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,id:DEV}),signal:AbortSignal.timeout(25000)});d=await r.json()}catch{throw new Err('net',0)}if(d.err)throw new Err(d.err,d.err==='busy'?503:400);return d}
 const Z=()=>ls.get('g',{me:null,days:{},post:''}),put=g=>ls.set('g',g),dayNow=()=>Math.floor((now()-T0)/DY)+1;
+window.tagNow=()=>dayNow()>=5?'#رمضان_نينجا_لك_وعنك':'#نينجا_عند_الباب'; // الهاشتاق الجديد من اليوم الخامس
 let prep=null;
 function begin(){const g=Z(),d=dayNow(),x=g.days[d];if(x?.q)return Promise.resolve();return prep??=(async()=>{for(let k=0;;k++)try{const r=await net({a:'start',x:g.me.x,team:g.me.team,dev:KIND}),z=Z();skew=r.now-Date.now();z.me.team=r.team;z.post=r.post||z.post;z.days[r.day]={q:r.q,i:0,c:0,ms:0,marks:[],p:[],t:[],at:0};put(z);if(S0){S0.me=z.me;S0.post=z.post}off(false);return}catch(e){if(e.status===400)throw e;off(true);await wait(600+Math.random()*1500*(k+1))}})().finally(()=>prep=null)}
 let sending=false;
@@ -66,7 +67,7 @@ function tick(){if(S0&&!S0.open&&S0.next&&now()>=S0.next&&$('home').classList.co
 setInterval(tick,500);
 $('go').onclick=()=>{const s=S0;if(s.done)return result(s.done);if(s.yestDone&&!s.open)return result(s.yestDone);if(!s.me)return go('reg');if(s.open)ready('real')};
 $('toB').onclick=()=>go('board');$('try').onclick=()=>ready('try');
-let from='home';$('toS').onclick=()=>{from='home';go('terms')};$('rS').onclick=()=>{from='rdy';go('terms')};$('sB').onclick=()=>go(from);
+let from='home';$('toS').onclick=()=>{from='home';$('ht').textContent=tagNow();go('terms')};$('rS').onclick=()=>{from='rdy';$('ht').textContent=tagNow();go('terms')};$('sB').onclick=()=>go(from);
 
 /* التسجيل */
 let nx='',ng='';
@@ -111,7 +112,7 @@ function result(d){last=d;$('rs').textContent=d.c+'/5';$('rl').textContent=['ب�
   $('rm').textContent=sec(d.ms)+' ث';$('rr').textContent=d.rank?'#'+d.rank:'—';$('cp').hidden=$('tw').hidden=$('rb').hidden=!!d.trial;go('res');if(d.c>3)[523,659,784,1047].forEach((f,k)=>beep(f,.16,'square',k*.1));
   if(d.trial){$('rn').textContent='هذا تدريب وما انحسب. التحدي الفعلي كل يوم الساعة 9 مساءً.';return}
   const by='. معك لين 8:59 مساءً';$('rn').textContent=d.won?'مبروك فوزك السابق معنا! نتيجتك محسوبة لفريقك، والسحب للي ما فازوا قبل.':`باقي خطوة عشان تدخل السحب: انسخ نتيجتك ونزّلها في منشن المسابقة من حسابك @${S0.me.x}${by}.`;
-  const t=`جاوبت ${d.c} من 5 في ${sec(d.ms)} ثانية ⚡\nفريقي: ${T[S0.me.team].n}\n@${ACCOUNT} ${TAG}`,id=S0.post.match(/status\/(\d+)/)?.[1];
+  const t=`جاوبت ${d.c} من 5 في ${sec(d.ms)} ثانية ⚡\nفريقي: ${T[S0.me.team].n}\n@${ACCOUNT} ${tagNow()}`,id=S0.post.match(/status\/(\d+)/)?.[1];
   $('cp').onclick=()=>copy(t,$('cp'));$('tw').textContent=id?'نزّلها في المنشن':'افتح منشن المسابقة';$('tw').href=id?`https://x.com/intent/post?in_reply_to=${id}&text=${encodeURIComponent(t)}`:'https://x.com/'+ACCOUNT}
 $('rb').onclick=()=>go('board');
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='انتسخ'}catch{b.textContent='ما انتسخ، جرّب مرة ثانية'}setTimeout(()=>b.textContent=o,1600)}
