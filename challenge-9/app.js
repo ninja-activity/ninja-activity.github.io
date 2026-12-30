@@ -26,9 +26,10 @@ const API='https://script.google.com/macros/s/AKfycbysU-dDOR4sn5V0NZqA9mjHYFz_3F
 const DEV=(v=>/^d[a-f0-9]{24}$/.test(v)?v:(v='d'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join(''),ls.set('dev',v),v))(ls.get('dev','')),UA=navigator.userAgent;
 const KIND=/iPhone|iPod/.test(UA)?'iPhone':/iPad/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1?'iPad':/Android/.test(UA)?'Android':'Computer';
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
-async function net(o){let d;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,id:DEV}),signal:AbortSignal.timeout(25000)});d=await r.json()}catch{throw new Err('net',0)}if(d.err)throw new Err(d.err,d.err==='busy'?503:400);return d}
+async function net(o){let d;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,id:DEV}),signal:AbortSignal.timeout(25000)});d=await r.json()}catch{throw new Err('net',0)}if(d.err)throw new Err(d.err,d.err==='busy'?503:400);if(o.a==='start'&&!(d.q&&T[d.team]&&d.day)||o.a==='finish'&&!(d.c>=0&&d.ms)||o.a==='board'&&!Array.isArray(d.day))throw new Err('net',0);return d} // رد ناقص من السيرفر وقت الزحمة: نعيد المحاولة وما نحفظه
 const Z=()=>ls.get('g',{me:null,days:{},post:''}),put=g=>ls.set('g',g),dayNow=()=>Math.floor((now()-T0)/DY)+1;
 window.tagNow=()=>dayNow()>=5?'#رمضان_نينجا_لك_وعنك':'#نينجا_عند_الباب'; // الهاشتاق الجديد من اليوم الخامس
+(g=>{if(g.me&&!T[g.me.team]){document.getElementById('hx').value=g.me.x||'';g.me=null;delete g.days.undefined;put(g)}})(Z()); // فريق ضايع من رد ناقص: يسجل من جديد بنفس الجهاز
 let prep=null;
 function begin(){const g=Z(),d=dayNow(),x=g.days[d];if(x?.q)return Promise.resolve();return prep??=(async()=>{for(let k=0;;k++)try{const r=await net({a:'start',x:g.me.x,team:g.me.team,dev:KIND}),z=Z();skew=r.now-Date.now();z.me.team=r.team;z.post=r.post||z.post;z.days[r.day]={q:r.q,i:0,c:0,ms:0,marks:[],p:[],t:[],at:0};put(z);if(S0){S0.me=z.me;S0.post=z.post}off(false);return}catch(e){if(e.status===400)throw e;off(true);await wait(600+Math.random()*1500*(k+1))}})().finally(()=>prep=null)}
 let sending=false;
