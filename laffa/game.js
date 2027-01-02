@@ -189,7 +189,9 @@ function result(q,r){const s=q.s;$('r1').textContent=s.quicks;$('r2').textConten
   $('pc').onclick=async()=>{if(ok)return share();rn.textContent='نرسلها…';try{const z=await api('finish',{round:q.round,events:q.ev,end:Math.ceil(s.end)});Object.assign(me,{left:z.left,today:z.today,total:z.total});result(q,z)}catch(e){result(q,{score:s.score,status:e.known?'err':'net',msg:e.message})}};
   $('cp').onclick=async()=>{
     try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('cp').textContent='انتسخ، نزّله في المنشن'};
-  const id=C.post.match(/status\/(\d+)/)?.[1];$('tw').href=id?`https://x.com/intent/post?in_reply_to=${id}&text=${encodeURIComponent(txt)}`:'https://x.com/'+C.account}
+  TXT=txt;tw()}
+// الزر يفتح الرد على بوست اليوم، وإذا الرابط ما انحط للحين يفتح تغريدة جاهزة فيها المنشن والهاشتاق
+let TXT='';const tw=()=>{const id=C.post.match(/status\/(\d+)/)?.[1];$('tw').href='https://x.com/intent/post?'+(id?`in_reply_to=${id}&`:'')+'text='+encodeURIComponent(TXT)};
 function layout(n,w,h){let b=null;for(let c=2;c<15;c++){const z=Math.min(w/(c*.56+.5),150),rows=Math.ceil(n/c),rh=z*.62;if(rows*rh+z*.3<=h&&(!b||z>b.z))b={c,z,rh,rows}}b=b||{c:14,z:w/8.4,rh:h/Math.ceil(n/14),rows:Math.ceil(n/14)};const a=[];for(let i=0;i<n;i++){const r=Math.floor(i/b.c),k=i%b.c,inr=Math.min(b.c,n-r*b.c);a.push({x:w/2+(k-(inr-1)/2)*b.z*.56,y:(h-(b.rows*b.rh+b.z*.24))/2+r*b.rh+b.z*.42,f:k%2,z:b.z})}return a}
 function pal(c,a,fr,i,k){c.save();c.translate(a.x,a.y-(1-k)*220);c.rotate((a.f?Math.PI:0)+((i*37%13)-6)*.012);c.globalAlpha=Math.min(1,k*2);c.shadowColor='#000a';c.shadowBlur=10;c.shadowOffsetY=6;const z=a.z*.96;c.drawImage(fr>=1?IM.fried:IM.raw,-z/2,-z*.42,z,z*.845);c.shadowColor='transparent';if(fr>0&&fr<1){c.globalAlpha=fr;c.drawImage(IM.fried,-z/2,-z*.42,z,z*.845)}c.restore()}
 // الأغراض ورا الصينية: اللي ساعدوك أول، وكل سرعة تزيد غرضين
@@ -204,7 +206,7 @@ function tray(s,q){const c=$('tray'),d=Math.min(2,devicePixelRatio||1),w=c.clien
 const share=()=>{try{const c=document.createElement('canvas');c.width=1080;c.height=1350;const z=c.getContext('2d'),{n,s,q}=last;z.fillStyle='#02222d';z.fillRect(0,0,1080,1350);z.drawImage(IM.sky,160,0,1080,1000,0,-130,1080,1000);const lw=290,lh=lw*IM['logo-b'].height/IM['logo-b'].width;z.drawImage(IM['logo-b'],395,54,lw,lh);z.direction='rtl';z.textAlign='center';
   z.save();z.transform(1,-.06,0,1,0,32);z.fillStyle='#1ECAD3';z.fillRect(250,190,580,270);z.fillStyle='#0E1518';z.font='700 230px Pop';z.fillText(String(n),540,408);z.fillStyle='#094661';z.fillRect(230,446,620,100);z.fillStyle='#fff';z.font='900 50px Vz';z.fillText(`${few(n)} في 60 ثانية`,540,512);z.restore();
   table(z,1080,1350,690);goods(z,q,1080,812,2,9e3);plate(z,50,780,980,420);const m=Math.min(s.made,70);z.save();z.translate(80,805);layout(m||1,920,370).slice(0,m).forEach((p,i)=>pal(z,p,1,i,1));z.restore();
-  z.fillStyle='#fff';z.font='900 42px Vz';z.fillText('لفّها صح  \u2066@'+me.handle+'\u2069',540,1262);z.fillStyle='#EFB814';z.font='900 36px Vz';z.fillText(C.tag,540,1318);$('pic').querySelector('img').src=c.toDataURL('image/jpeg',.9);$('pic').hidden=false}catch{$('pc').textContent='ما ضبطت الصورة'}};$('px').onclick=()=>$('pic').hidden=true;
+  z.fillStyle='#fff';z.font='900 42px Vz';z.fillText('لفّها صح  \u2066@'+me.handle+'\u2069',540,1262);z.fillStyle='#EFB814';z.font='900 36px Vz';z.fillText(C.tag,540,1318);$('pic').querySelector('img').src=c.toDataURL('image/jpeg',.9);$('pic').hidden=false;if(LIVE)api('board').then(tw,()=>{})}catch{$('pc').textContent='ما ضبطت الصورة'}};$('px').onclick=()=>$('pic').hidden=true;
 
 /* ---------- الترتيب ---------- */
 let tab='day';$('bD').onclick=()=>{tab='day';board()};$('bW').onclick=()=>{tab='week';board()};
