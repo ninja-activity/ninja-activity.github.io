@@ -1,0 +1,1 @@
+window.CONF={live:true,api:'https://script.google.com/macros/s/AKfycbym9Iz6IRbKyXKhIC_OjknGFsFONOj54YvKXC6DtMyWCsS2kJXxLJsRA9M_IaJyeA0/exec',start:'2027-01-02T21:00',days:7,account:'Ninjaappksa',tag:'#رمضان_نينجا_لك_وعنك',post:'',url:'https://ninja-activity.github.io/laffa/',perDay:3,dayW:5,weekW:10};
