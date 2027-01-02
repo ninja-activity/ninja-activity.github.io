@@ -8,8 +8,8 @@ const IM={};for(const n of['chicken','meat','cheese','raw','fried','dough','sky'
 /* ---------- سيرفر حقيقي أو نسخة تجربة ---------- */
 /* السيرفر في قوقل شيت. حساب اللاعب وجولاته تنحفظ في جواله، والنتيجة الرسمية في الشيت */
 const T0=Date.parse((C.start||'2027-01-02T21:00')+':00+03:00'),dayN=(t=Date.now())=>Math.floor((t-T0)/864e5),DEV=ls.get('dev')||(()=>{const v=(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));ls.set('dev',v);return v})(),PH=/iPhone|iPad/.test(navigator.userAgent)?'i':/Android/.test(navigator.userAgent)?'a':'c';
-async function net(o,tries=3){for(let i=1;;i++){let d;try{const r=await fetch(C.api,{method:'POST',body:JSON.stringify({...o,id:DEV,p:PH}),signal:AbortSignal.timeout?.(20000)});d=await r.json()}catch{d=null}
-  const good=d&&!d.err&&(o.a==='start'?d.round&&d.seed>=0:o.a==='finish'?d.score>=0&&d.status:Array.isArray(d.day?.rows));if(good)return d;if(d?.err&&d.code!=='busy')throw Object.assign(new Error(d.err),{known:true,code:d.code});if(i>=tries)throw Object.assign(new Error(d?.err||'ما قدرنا نتصل، شيّك على النت وحاول'),{known:false});await wait(700*i+Math.random()*900)}}
+async function net(o,tries=6){for(let i=1;;i++){let d;try{const r=await fetch(C.api,{method:'POST',body:JSON.stringify({...o,id:DEV,p:PH}),signal:AbortSignal.timeout?.(20000)});d=await r.json()}catch{d=null}
+  const good=d&&!d.err&&(o.a==='start'?d.round&&d.seed>=0:o.a==='finish'?d.score>=0&&d.status:Array.isArray(d.day?.rows));if(good)return d;if(d?.err&&d.code!=='busy')throw Object.assign(new Error(d.err),{known:true,code:d.code});if(i>=tries)throw Object.assign(new Error(d?.err||'ما قدرنا نتصل، شيّك على النت وحاول'),{known:false});await wait(Math.min(4000,600*i)+Math.random()*1500)}}
 const real={st(){const s=ls.get('me',{});s.days??={};s.left??={};return s},
   me(){const s=this.st(),d=dayN(),v=Object.values(s.days);return{handle:s.x||null,left:s.left[d]??C.perDay,open:d>=0&&d<C.days,soon:d<0,today:s.days[d]||0,total:v.reduce((a,b)=>a+b,0)}},
   join(b){const s=this.st();if(s.x&&s.x.toLowerCase()!==b.handle.toLowerCase())s.days={},s.left={};s.x=b.handle;ls.set('me',s);return this.me()},
